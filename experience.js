@@ -10,18 +10,13 @@ const [sky, city, facade, lobby, office, harbor] = stage.querySelectorAll('.shot
 const scenes = [...stage.querySelectorAll('.scene-caption')];
 const explore = stage.querySelector('.flight-explore');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const shortViewport = window.matchMedia('(max-height: 19rem), (max-width: 25rem) and (max-height: 22rem)');
 const chapterStops = [0, .205, .375, .55, .72, 1];
 const captionStarts = [.155, .343, .51, .68, .875];
-const wheelPause = 110;
-const swipeThreshold = 12;
 
 let scrollSpan = 1;
 let paintedProgress = null;
-let destination = null;
-let travel = null;
 let frame = null;
-let wheel = null;
-let touch = null;
 
 function ease(start, end, value) {
   const t = Math.max(0, Math.min(1, (value - start) / (end - start)));
@@ -41,7 +36,7 @@ function pulse(start, peak, end, progress) {
 function openPortal(shot, opening, width, height) {
   const fullyOpen = opening >= .999;
   shot.classList.toggle('is-open', fullyOpen);
-  if (fullyOpen || opening === 0) return;
+  if (fullyOpen) return;
   shot.style.setProperty('--aperture-x', `${width + opening * (130 - width)}%`);
   shot.style.setProperty('--aperture-y', `${height + opening * (130 - height)}%`);
 }
@@ -117,11 +112,8 @@ function position() {
   return -flight.getBoundingClientRect().top / scrollSpan;
 }
 
-function nextChapter(direction, current) {
-  const tolerance = 1 / scrollSpan;
-  return direction > 0
-    ? chapterStops.find((stop) => stop > current + tolerance)
-    : chapterStops.findLast((stop) => stop < current - tolerance);
+function nextChapter(current) {
+  return chapterStops.find((stop) => stop > current + 1 / scrollSpan);
 }
 
 function showCaption(progress) {
@@ -137,32 +129,19 @@ function showCaption(progress) {
   explore.hidden = hideExplore;
 }
 
-function render(now) {
+function render() {
   frame = null;
-  if (travel && Math.abs(window.scrollY - travel.previous) > 1) {
-    travel = null;
-    destination = null;
-  }
-  if (travel) {
-    const t = Math.min(1, Math.max(0, (now - travel.started) / travel.duration));
-    const progress = .25 * t * (2 - t) + .75 * t * t * (3 - 2 * t);
-    window.scrollTo({ top: travel.from + (travel.to - travel.from) * progress, behavior: 'instant' });
-    travel.previous = window.scrollY;
-    if (t === 1) travel = null;
-    else requestRender();
-  }
 
   const entered = website.getBoundingClientRect().top <= header.offsetHeight;
   header.classList.toggle('over-paper', entered);
 
-  if (reduceMotion.matches) return;
+  if (!root.classList.contains('motion')) return;
   const progress = Math.max(0, Math.min(1, position()));
-  if (!travel) destination = null;
   drawFlight(progress);
   showCaption(progress);
 
   const label = progress < .055 ? descend.dataset.start
-    : nextChapter(1, progress) === undefined ? descend.dataset.finish : descend.dataset.continue;
+    : nextChapter(progress) === undefined ? descend.dataset.finish : descend.dataset.continue;
   if (descendText.textContent !== label) descendText.textContent = label;
 }
 
@@ -170,130 +149,33 @@ function requestRender() {
   if (frame === null) frame = requestAnimationFrame(render);
 }
 
-function measure(event) {
-  const span = Math.max(1, flight.offsetHeight - stage.offsetHeight);
-  if (span !== scrollSpan || event?.persisted || event?.type === 'hashchange') {
-    travel = null;
-    destination = null;
-  }
-  scrollSpan = span;
+function measure() {
+  scrollSpan = Math.max(1, flight.offsetHeight - stage.offsetHeight);
   requestRender();
 }
 
 function applyMotionPreference() {
-  root.classList.toggle('motion', !reduceMotion.matches);
-  if (reduceMotion.matches) {
+  const motion = !reduceMotion.matches && !shortViewport.matches;
+  const active = document.activeElement;
+  const restoreFocus = !motion && (active === descend || scenes.some((scene) => scene.contains(active)));
+  root.classList.toggle('motion', motion);
+  if (!motion) {
     drawFlight(0);
     showCaption(0);
-    wheel = null;
-    touch = null;
+    if (restoreFocus) explore.querySelector('a').focus({ preventScroll: true });
   }
   measure();
 }
 
-function canStep(direction) {
-  if (reduceMotion.matches || flight.getBoundingClientRect().bottom <= header.offsetHeight) return false;
-  const current = destination ?? position();
-  return nextChapter(direction, current) !== undefined;
-}
-
-function step(direction, focusAbout = false) {
-  const current = destination ?? position();
-  const next = nextChapter(direction, current);
+descend.addEventListener('click', () => {
+  const next = nextChapter(position());
   if (next === undefined) {
-    travel = null;
-    destination = null;
     about.scrollIntoView({ behavior: 'smooth' });
-    if (focusAbout) about.focus({ preventScroll: true });
+    about.focus({ preventScroll: true });
     return;
   }
-  destination = next;
-  const from = window.scrollY;
-  const to = from + flight.getBoundingClientRect().top + scrollSpan * next;
-  const duration = Math.min(780, Math.max(260, 650 * Math.abs(to - from) / (scrollSpan * .17)));
-  travel = { from, to, previous: from, duration, started: performance.now() };
-  requestRender();
-}
-
-descend.addEventListener('click', () => step(1, true));
-
-flight.addEventListener('wheel', (event) => {
-  if (reduceMotion.matches || event.ctrlKey || event.metaKey || event.shiftKey ||
-      Math.abs(event.deltaX) >= Math.abs(event.deltaY) || !event.cancelable) return;
-  const now = event.timeStamp;
-  const direction = Math.sign(event.deltaY);
-  const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? stage.offsetHeight : 1;
-  const magnitude = Math.abs(event.deltaY) * unit;
-
-  // A reversal or a fresh acceleration can interrupt a decaying trackpad gesture.
-  const continuing = wheel && now - wheel.last < wheelPause &&
-    (direction === wheel.direction || magnitude < 4) &&
-    !(now - wheel.start >= 80 && wheel.delta <= wheel.peak / 2 &&
-      magnitude >= Math.max(5, wheel.delta * 2.25));
-
-  if (continuing) {
-    wheel.last = now;
-    wheel.delta = magnitude;
-    wheel.peak = Math.max(wheel.peak, magnitude);
-    event.preventDefault();
-    return;
-  }
-  wheel = null;
-  if (!canStep(direction)) return;
-
-  wheel = { start: now, last: now, direction, delta: magnitude, peak: magnitude };
-  event.preventDefault();
-  step(direction);
-}, { passive: false });
-
-flight.addEventListener('touchstart', (event) => {
-  const first = event.touches[0];
-  touch = !reduceMotion.matches && event.touches.length === 1
-    ? { x: first.clientX, y: first.clientY, consumed: false }
-    : null;
-}, { passive: true });
-
-flight.addEventListener('touchmove', (event) => {
-  if (touch === null || event.touches.length !== 1) return;
-  const first = event.touches[0];
-  const distance = touch.y - first.clientY;
-  if (touch.consumed) {
-    event.preventDefault();
-    return;
-  }
-  if (Math.abs(distance) < Math.abs(first.clientX - touch.x)) {
-    touch = null;
-    return;
-  }
-  const direction = Math.sign(distance);
-  if (!direction || !canStep(direction) || !event.cancelable) {
-    touch = null;
-    return;
-  }
-  event.preventDefault();
-  if (Math.abs(distance) >= swipeThreshold) {
-    touch.consumed = true;
-    step(direction);
-  }
-}, { passive: false });
-
-function endTouch() {
-  touch = null;
-}
-
-flight.addEventListener('touchend', endTouch);
-flight.addEventListener('touchcancel', endTouch);
-
-window.addEventListener('keydown', (event) => {
-  if (event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey ||
-      event.target.closest?.('input, textarea, select, [contenteditable]')) return;
-  const { key } = event;
-  if (event.target.closest?.('.sector-nav') || (key === ' ' && event.target.closest?.('a, button'))) return;
-  const direction = key === 'ArrowDown' || key === 'PageDown' || (key === ' ' && !event.shiftKey) ? 1
-    : key === 'ArrowUp' || key === 'PageUp' || key === ' ' ? -1 : 0;
-  if (!direction || !canStep(direction)) return;
-  event.preventDefault();
-  if (!event.repeat) step(direction);
+  const top = window.scrollY + flight.getBoundingClientRect().top + scrollSpan * next;
+  window.scrollTo({ top, behavior: 'smooth' });
 });
 
 window.addEventListener('scroll', requestRender, { passive: true });
@@ -301,5 +183,6 @@ window.addEventListener('resize', measure, { passive: true });
 window.addEventListener('pageshow', measure);
 window.addEventListener('hashchange', measure);
 reduceMotion.addEventListener('change', applyMotionPreference);
+shortViewport.addEventListener('change', applyMotionPreference);
 
 applyMotionPreference();

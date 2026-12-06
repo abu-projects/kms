@@ -8,17 +8,15 @@
   <title>كي إم أس انفستمنت جروب | أربعة قطاعات. رؤية واحدة.</title>
   <link rel="alternate" hreflang="en" href="en/">
   <link rel="icon" href="assets/kms-logo.png" type="image/png">
-  <link rel="preload" href="assets/clouds.webp" as="image">
-  <link rel="preload" href="assets/entrance.webp" as="image" fetchpriority="low">
+  <link rel="preload" href="assets/clouds.webp" as="image" fetchpriority="high">
   <link rel="stylesheet" href="assets/remixicon.css">
   <link rel="stylesheet" href="styles.css">
   <script src="site.js" defer></script>
   
-  <script src="contact.js" defer></script>
   <script src="experience.js" defer></script>
 </head>
 <body id="top">
-  <a class="access-link" href="#about">تخطّ المقدمة</a>
+  <a class="access-link skip-flight" href="#about">تخطّ المقدمة</a>
   <header class="topbar">
     <div class="header-inner">
       <a class="brand" href="#top" aria-label="KMS Investment Group">
@@ -52,22 +50,23 @@
 </svg></span>
       </a>
       <nav class="main-nav" aria-label="التنقل الرئيسي">
-        <a href="#top" aria-current="page"><span class="icon-label"><span class="ri-home-4-line" aria-hidden="true"></span><span>الرئيسية</span></span></a>
-        <a href="about/"><span class="icon-label"><span class="ri-information-line" aria-hidden="true"></span><span>عن المجموعة</span></span></a>
+        <a href="#top" aria-current="page"><span class="icon-label"><span class="ri-home-4-line icon" aria-hidden="true"></span><span class="icon-label-text">الرئيسية</span></span></a>
+        <a href="about/"><span class="icon-label"><span class="ri-information-line icon" aria-hidden="true"></span><span class="icon-label-text">عن المجموعة</span></span></a>
         <details class="sector-nav">
-          <summary><span class="icon-label"><span class="ri-building-2-line" aria-hidden="true"></span><span>القطاعات</span></span><span class="ri-arrow-down-s-line sector-nav-arrow" aria-hidden="true"></span></summary>
+          <summary><span class="icon-label"><span class="ri-building-2-line icon" aria-hidden="true"></span><span class="icon-label-text">القطاعات</span></span><span class="ri-arrow-down-s-line icon sector-nav-arrow" aria-hidden="true"></span></summary>
           <ul class="sector-nav-list">
-            <li><a href="sectors/investment/"><span class="icon-label"><span class="ri-line-chart-line" aria-hidden="true"></span><span>الاستثمار والخدمات المالية</span></span></a></li>
-            <li><a href="sectors/construction/"><span class="icon-label"><span class="ri-building-line" aria-hidden="true"></span><span>المقاولات وإدارة المشاريع</span></span></a></li>
-            <li><a href="sectors/engineering/"><span class="icon-label"><span class="ri-ruler-2-line" aria-hidden="true"></span><span>الهندسة والتصميم</span></span></a></li>
-            <li><a href="sectors/trade/"><span class="icon-label"><span class="ri-ship-2-line" aria-hidden="true"></span><span>التجارة الدولية</span></span></a></li>
+            <li><a href="sectors/"><span class="icon-label"><span class="ri-building-2-line icon" aria-hidden="true"></span><span class="icon-label-text">جميع القطاعات</span></span></a></li>
+            <li><a href="sectors/investment/"><span class="icon-label"><span class="ri-line-chart-line icon" aria-hidden="true"></span><span class="icon-label-text">الاستثمار والخدمات المالية</span></span></a></li>
+            <li><a href="sectors/construction/"><span class="icon-label"><span class="ri-building-line icon" aria-hidden="true"></span><span class="icon-label-text">المقاولات وإدارة المشاريع</span></span></a></li>
+            <li><a href="sectors/engineering/"><span class="icon-label"><span class="ri-ruler-2-line icon" aria-hidden="true"></span><span class="icon-label-text">الهندسة والتصميم</span></span></a></li>
+            <li><a href="sectors/trade/"><span class="icon-label"><span class="ri-ship-2-line icon" aria-hidden="true"></span><span class="icon-label-text">التجارة الدولية</span></span></a></li>
           </ul>
         </details>
-        <a href="#contact"><span class="icon-label"><span class="ri-contacts-line" aria-hidden="true"></span><span>تواصل معنا</span></span></a>
+        <a href="#contact"><span class="icon-label"><span class="ri-contacts-line icon" aria-hidden="true"></span><span class="icon-label-text">تواصل معنا</span></span></a>
       </nav>
       <div class="header-actions">
-        <a class="language" href="en/" lang="en" hreflang="en" aria-label="Switch to English">EN</a>
-        <a class="nav-quote" href="contact/#request"><span>اطلب عرض سعر</span><span class="ri-arrow-right-up-line direction-arrow" aria-hidden="true"></span></a>
+        <a class="language" href="en/" lang="en" hreflang="en" aria-label="EN · Switch to English">EN</a>
+        <a class="nav-quote" href="contact/#request"><span>اطلب عرض سعر</span><span class="ri-arrow-right-up-line icon direction-arrow" aria-hidden="true"></span></a>
       </div>
     </div>
   </header>
@@ -75,8 +74,8 @@
     <div class="flight-stage">
       <div class="scenery" aria-hidden="true">
         <img class="shot shot-sky" src="assets/clouds.webp" alt="" fetchpriority="high" decoding="async">
-        <img class="shot shot-city" src="assets/city.webp" alt="" decoding="async">
-        <img class="shot shot-building" src="assets/facade.webp" alt="" decoding="async">
+        <img class="shot shot-city" src="assets/city.webp" alt="" fetchpriority="auto" decoding="async">
+        <img class="shot shot-building" src="assets/facade.webp" alt="" fetchpriority="low" decoding="async">
         <img class="shot shot-lobby portal-shot" src="assets/lobby.webp" alt="" fetchpriority="low" decoding="async">
         <img class="shot shot-office portal-shot" src="assets/brokerage.webp" alt="" fetchpriority="low" decoding="async">
         <img class="shot shot-harbor portal-shot" src="assets/harbor.webp" alt="" fetchpriority="low" decoding="async">
@@ -85,33 +84,34 @@
       </div>
       <div class="flight-title">
         <p class="eyebrow">عجمان، الإمارات العربية المتحدة</p>
-        <h1 id="flight-title"><span>رؤيةٌ نبنيها</span><em>لتدوم.</em></h1>
-        <div class="flight-explore"><a class="button" href="#sectors"><span>استكشف قطاعاتنا</span><span class="ri-arrow-right-line direction-arrow" aria-hidden="true"></span></a></div>
+        <h1 id="flight-title"><span>رؤيةٌ نبنيها</span>
+          <em>لتدوم.</em></h1>
+        <div class="flight-explore"><a class="button" href="#sectors"><span>استكشف قطاعاتنا</span><span class="ri-arrow-right-line icon direction-arrow" aria-hidden="true"></span></a></div>
       </div>
       <div class="scene-caption" hidden>
         <p class="eyebrow">الهندسة والتصميم</p>
         <h2>الاستشارات الهندسية في التخطيط العمراني</h2>
-        <a class="button" href="sectors/engineering/#engineering-1" aria-label="عرض التفاصيل · الاستشارات الهندسية في التخطيط العمراني"><span>عرض التفاصيل</span><span class="ri-arrow-right-line direction-arrow" aria-hidden="true"></span></a>
+        <a class="button" href="sectors/engineering/#engineering-1" aria-label="عرض التفاصيل · الاستشارات الهندسية في التخطيط العمراني"><span>عرض التفاصيل</span><span class="ri-arrow-right-line icon direction-arrow" aria-hidden="true"></span></a>
       </div>
       <div class="scene-caption" hidden>
         <p class="eyebrow">المقاولات وإدارة المشاريع</p>
         <h2>إدارة المشاريع</h2>
-        <a class="button" href="sectors/construction/#construction-1" aria-label="عرض التفاصيل · إدارة المشاريع"><span>عرض التفاصيل</span><span class="ri-arrow-right-line direction-arrow" aria-hidden="true"></span></a>
+        <a class="button" href="sectors/construction/#construction-1" aria-label="عرض التفاصيل · إدارة المشاريع"><span>عرض التفاصيل</span><span class="ri-arrow-right-line icon direction-arrow" aria-hidden="true"></span></a>
       </div>
       <div class="scene-caption" hidden>
         <p class="eyebrow">الهندسة والتصميم</p>
         <h2>أعمال الديكور والتصميم الداخلي</h2>
-        <a class="button" href="sectors/engineering/#engineering-3" aria-label="عرض التفاصيل · أعمال الديكور والتصميم الداخلي"><span>عرض التفاصيل</span><span class="ri-arrow-right-line direction-arrow" aria-hidden="true"></span></a>
+        <a class="button" href="sectors/engineering/#engineering-3" aria-label="عرض التفاصيل · أعمال الديكور والتصميم الداخلي"><span>عرض التفاصيل</span><span class="ri-arrow-right-line icon direction-arrow" aria-hidden="true"></span></a>
       </div>
       <div class="scene-caption" hidden>
         <p class="eyebrow">الاستثمار والخدمات المالية</p>
         <h2>الوساطة التجارية</h2>
-        <a class="button" href="sectors/investment/#investment-2" aria-label="عرض التفاصيل · الوساطة التجارية"><span>عرض التفاصيل</span><span class="ri-arrow-right-line direction-arrow" aria-hidden="true"></span></a>
+        <a class="button" href="sectors/investment/#investment-2" aria-label="عرض التفاصيل · الوساطة التجارية"><span>عرض التفاصيل</span><span class="ri-arrow-right-line icon direction-arrow" aria-hidden="true"></span></a>
       </div>
       <div class="scene-caption" hidden>
         <p class="eyebrow">التجارة الدولية</p>
         <h2>استيراد وتصدير مواد البناء</h2>
-        <a class="button" href="sectors/trade/#trade-1" aria-label="عرض التفاصيل · استيراد وتصدير مواد البناء"><span>عرض التفاصيل</span><span class="ri-arrow-right-line direction-arrow" aria-hidden="true"></span></a>
+        <a class="button" href="sectors/trade/#trade-1" aria-label="عرض التفاصيل · استيراد وتصدير مواد البناء"><span>عرض التفاصيل</span><span class="ri-arrow-right-line icon direction-arrow" aria-hidden="true"></span></a>
       </div>
       <div class="flight-controls">
         <div class="progress-line" aria-hidden="true"></div>
@@ -127,9 +127,9 @@
     <section class="intro wrap" id="about" aria-labelledby="about-title" tabindex="-1">
       <div class="intro-copy">
         <p class="eyebrow">كي إم أس انفستمنت جروب</p>
-        <h2 id="about-title"><span>أربعة قطاعات.</span><em>رؤية واحدة.</em></h2>
+        <h2 id="about-title"><span>أربعة قطاعات.</span> <em>رؤية واحدة.</em></h2>
         <p class="summary">من عجمان، تساعد مجموعة KMS الشركات على دراسة الفرص الاستثمارية، وتربطها بالشركاء التجاريين، وتساندها في تحويل الخطط إلى مشاريع قابلة للتنفيذ.</p>
-        <div class="button-row"><a class="button" href="#sectors"><span>استكشف قطاعاتنا</span><span class="ri-arrow-right-line direction-arrow" aria-hidden="true"></span></a><a class="text-link" href="about/">تعرّف على المجموعة</a></div>
+        <div class="button-row"><a class="button" href="#sectors"><span>استكشف قطاعاتنا</span><span class="ri-arrow-right-line icon direction-arrow" aria-hidden="true"></span></a><a class="text-link" href="about/">تعرّف على المجموعة</a></div>
       </div>
       <div class="architecture">
         <img src="assets/entrance.webp" alt="تصوّر معماري لواجهة مبنى حجرية" width="1122" height="1402">
@@ -139,10 +139,10 @@
     <div class="wrap services-heading">
       <h2 id="sectors-title">قطاعاتنا وخدماتنا</h2>
       <nav class="service-index" aria-labelledby="sectors-title">
-        <a href="#service-investment"><span class="icon-label"><span class="ri-line-chart-line" aria-hidden="true"></span><span>الاستثمار والخدمات المالية</span></span></a>
-        <a href="#service-construction"><span class="icon-label"><span class="ri-building-line" aria-hidden="true"></span><span>المقاولات وإدارة المشاريع</span></span></a>
-        <a href="#service-engineering"><span class="icon-label"><span class="ri-ruler-2-line" aria-hidden="true"></span><span>الهندسة والتصميم</span></span></a>
-        <a href="#service-trade"><span class="icon-label"><span class="ri-ship-2-line" aria-hidden="true"></span><span>التجارة الدولية</span></span></a>
+        <a href="#service-investment"><span class="icon-label"><span class="ri-line-chart-line icon" aria-hidden="true"></span><span class="icon-label-text">الاستثمار والخدمات المالية</span></span></a>
+        <a href="#service-construction"><span class="icon-label"><span class="ri-building-line icon" aria-hidden="true"></span><span class="icon-label-text">المقاولات وإدارة المشاريع</span></span></a>
+        <a href="#service-engineering"><span class="icon-label"><span class="ri-ruler-2-line icon" aria-hidden="true"></span><span class="icon-label-text">الهندسة والتصميم</span></span></a>
+        <a href="#service-trade"><span class="icon-label"><span class="ri-ship-2-line icon" aria-hidden="true"></span><span class="icon-label-text">التجارة الدولية</span></span></a>
       </nav>
     </div>
     <section class="service-chapter" id="service-investment" aria-labelledby="home-investment-title">
@@ -152,15 +152,15 @@
           <p>نساعد الشركات على فهم الفرص الاستثمارية وتقييمها، ونربط الأطراف التجارية حين يكون التعاون هو المسار المناسب.</p>
           <ul class="chapter-services">
             <li>
-              <h4><a href="sectors/investment/#investment-1">الاستشارات المالية والاستثمارية <span class="ri-arrow-right-line direction-arrow" aria-hidden="true"></span></a></h4>
+              <h4><a href="sectors/investment/#investment-1"><span>الاستشارات المالية والاستثمارية</span><span class="ri-arrow-right-line icon direction-arrow" aria-hidden="true"></span></a></h4>
               <p>ندرس السوق والبدائل المتاحة في ضوء أهداف الشركة ومواردها، ونوضّح الافتراضات والمخاطر التي تؤثر في القرار.</p>
             </li>
             <li>
-              <h4><a href="sectors/investment/#investment-2">الوساطة التجارية <span class="ri-arrow-right-line direction-arrow" aria-hidden="true"></span></a></h4>
+              <h4><a href="sectors/investment/#investment-2"><span>الوساطة التجارية</span><span class="ri-arrow-right-line icon direction-arrow" aria-hidden="true"></span></a></h4>
               <p>نساعد الموردين والمشترين على تحديد فرص التعاون، وتقريب الشروط التجارية، وإدارة التواصل أثناء التفاوض.</p>
             </li>
           </ul>
-          <a class="button" href="sectors/investment/" aria-label="عرض التفاصيل · الاستثمار والخدمات المالية"><span>عرض التفاصيل</span><span class="ri-arrow-right-line direction-arrow" aria-hidden="true"></span></a>
+          <a class="button" href="sectors/investment/" aria-label="عرض التفاصيل · الاستثمار والخدمات المالية"><span>عرض التفاصيل</span><span class="ri-arrow-right-line icon direction-arrow" aria-hidden="true"></span></a>
         </div>
       </section>
     <section class="service-chapter" id="service-construction" aria-labelledby="home-construction-title">
@@ -170,19 +170,19 @@
           <p>نربط خطة المشروع بما يجري في الموقع، من تنسيق الفرق وتوريد الخامات إلى التنفيذ والتسليم.</p>
           <ul class="chapter-services">
             <li>
-              <h4><a href="sectors/construction/#construction-1">إدارة المشاريع <span class="ri-arrow-right-line direction-arrow" aria-hidden="true"></span></a></h4>
+              <h4><a href="sectors/construction/#construction-1"><span>إدارة المشاريع</span><span class="ri-arrow-right-line icon direction-arrow" aria-hidden="true"></span></a></h4>
               <p>ننظّم مراحل العمل والمسؤوليات ومواعيد التسليم، ونتابع أثر التغييرات على الوقت والميزانية.</p>
             </li>
             <li>
-              <h4><a href="sectors/construction/#construction-2">الطلاء والدهانات للمباني <span class="ri-arrow-right-line direction-arrow" aria-hidden="true"></span></a></h4>
+              <h4><a href="sectors/construction/#construction-2"><span>الطلاء والدهانات للمباني</span><span class="ri-arrow-right-line icon direction-arrow" aria-hidden="true"></span></a></h4>
               <p>نختار نظام الطلاء وفق طبيعة السطح والاستخدام، ونتابع تجهيز الأسطح والطبقات النهائية لتحقيق التشطيب المتفق عليه.</p>
             </li>
             <li>
-              <h4><a href="sectors/construction/#construction-3">البناء والتسليم بنظام تسليم المفتاح <span class="ri-arrow-right-line direction-arrow" aria-hidden="true"></span></a></h4>
+              <h4><a href="sectors/construction/#construction-3"><span>البناء والتسليم بنظام تسليم المفتاح</span><span class="ri-arrow-right-line icon direction-arrow" aria-hidden="true"></span></a></h4>
               <p>ندير أعمال البناء والتشطيبات ضمن نطاق متفق عليه، ونراجع جاهزية الموقع قبل التسليم.</p>
             </li>
           </ul>
-          <a class="button" href="sectors/construction/" aria-label="عرض التفاصيل · المقاولات وإدارة المشاريع"><span>عرض التفاصيل</span><span class="ri-arrow-right-line direction-arrow" aria-hidden="true"></span></a>
+          <a class="button" href="sectors/construction/" aria-label="عرض التفاصيل · المقاولات وإدارة المشاريع"><span>عرض التفاصيل</span><span class="ri-arrow-right-line icon direction-arrow" aria-hidden="true"></span></a>
         </div>
       </section>
     <section class="service-chapter" id="service-engineering" aria-labelledby="home-engineering-title">
@@ -192,19 +192,19 @@
           <p>نطوّر حلولًا عمرانية وداخلية تنطلق من استخدام المكان، وتراعي حركة الناس والخامات وإمكانية التنفيذ.</p>
           <ul class="chapter-services">
             <li>
-              <h4><a href="sectors/engineering/#engineering-1">الاستشارات الهندسية في التخطيط العمراني <span class="ri-arrow-right-line direction-arrow" aria-hidden="true"></span></a></h4>
+              <h4><a href="sectors/engineering/#engineering-1"><span>الاستشارات الهندسية في التخطيط العمراني</span><span class="ri-arrow-right-line icon direction-arrow" aria-hidden="true"></span></a></h4>
               <p>ندرس استخدامات الأراضي وعلاقاتها ومسارات الحركة، ونضع أطرًا تخطيطية تناسب احتياجات المنطقة والمشروع.</p>
             </li>
             <li>
-              <h4><a href="sectors/engineering/#engineering-2">الاستشارات الهندسية للتصميم الداخلي <span class="ri-arrow-right-line direction-arrow" aria-hidden="true"></span></a></h4>
+              <h4><a href="sectors/engineering/#engineering-2"><span>الاستشارات الهندسية للتصميم الداخلي</span><span class="ri-arrow-right-line icon direction-arrow" aria-hidden="true"></span></a></h4>
               <p>نراجع توزيع المساحات والإضاءة والخامات، ونطوّر حلولًا يمكن تحويلها إلى مواصفات واضحة لفريق التنفيذ.</p>
             </li>
             <li>
-              <h4><a href="sectors/engineering/#engineering-3">أعمال الديكور والتصميم الداخلي <span class="ri-arrow-right-line direction-arrow" aria-hidden="true"></span></a></h4>
+              <h4><a href="sectors/engineering/#engineering-3"><span>أعمال الديكور والتصميم الداخلي</span><span class="ri-arrow-right-line icon direction-arrow" aria-hidden="true"></span></a></h4>
               <p>ننسّق التشطيبات والألوان والعناصر الداخلية بما يخدم استخدام المكان ويعكس هوية العميل.</p>
             </li>
           </ul>
-          <a class="button" href="sectors/engineering/" aria-label="عرض التفاصيل · الهندسة والتصميم"><span>عرض التفاصيل</span><span class="ri-arrow-right-line direction-arrow" aria-hidden="true"></span></a>
+          <a class="button" href="sectors/engineering/" aria-label="عرض التفاصيل · الهندسة والتصميم"><span>عرض التفاصيل</span><span class="ri-arrow-right-line icon direction-arrow" aria-hidden="true"></span></a>
         </div>
       </section>
     <section class="service-chapter" id="service-trade" aria-labelledby="home-trade-title">
@@ -214,66 +214,93 @@
           <p>نعمل في توريد مواد البناء والملابس الجاهزة عبر الأسواق، من تحديد المواصفات إلى تنسيق الشحن والتسليم.</p>
           <ul class="chapter-services">
             <li>
-              <h4><a href="sectors/trade/#trade-1">استيراد وتصدير مواد البناء <span class="ri-arrow-right-line direction-arrow" aria-hidden="true"></span></a></h4>
+              <h4><a href="sectors/trade/#trade-1"><span>استيراد وتصدير مواد البناء</span><span class="ri-arrow-right-line icon direction-arrow" aria-hidden="true"></span></a></h4>
               <p>نربط احتياجات المشاريع بالموردين، ونراجع المواصفات والكميات ومواعيد التوريد قبل التنسيق للشحن.</p>
             </li>
             <li>
-              <h4><a href="sectors/trade/#trade-2">استيراد وتصدير الملابس الجاهزة <span class="ri-arrow-right-line direction-arrow" aria-hidden="true"></span></a></h4>
+              <h4><a href="sectors/trade/#trade-2"><span>استيراد وتصدير الملابس الجاهزة</span><span class="ri-arrow-right-line icon direction-arrow" aria-hidden="true"></span></a></h4>
               <p>ننسّق مع الموردين بناءً على التشكيلة والمقاسات والكميات المطلوبة، مع مراعاة فترات الإنتاج والتسليم.</p>
             </li>
           </ul>
-          <a class="button" href="sectors/trade/" aria-label="عرض التفاصيل · التجارة الدولية"><span>عرض التفاصيل</span><span class="ri-arrow-right-line direction-arrow" aria-hidden="true"></span></a>
+          <a class="button" href="sectors/trade/" aria-label="عرض التفاصيل · التجارة الدولية"><span>عرض التفاصيل</span><span class="ri-arrow-right-line icon direction-arrow" aria-hidden="true"></span></a>
         </div>
       </section>
   </section>
     <section class="contact-section home-contact" id="contact" aria-labelledby="contact-title" tabindex="-1">
     <div class="wrap contact-wrap">
       <div class="contact-heading">
-        <p class="contact-brand">كي إم أس انفستمنت جروب</p>
         <h2 id="contact-title">تواصل معنا</h2>
-        <p class="contact-intro">يسعدنا الاستماع إليك والإجابة على استفساراتك حول مشاريعنا وخدماتنا الاستثمارية والتجارية.</p>
+        <p class="contact-intro">تواصل مع فريق KMS بشأن مشروعك أو خدماتنا.</p>
       </div>
       <div class="contact-layout">
-        <div class="contact-details">
-          <h3 class="contact-channels">معلومات التواصل</h3>
+        <section class="message-form contact-form" aria-labelledby="contact-form-title" aria-describedby="contact-form-intro">
+    <h3 id="contact-form-title">راسل فريق KMS</h3>
+    <p class="form-intro" id="contact-form-intro">الفورمة للعرض حاليًا. للتواصل، استخدم واتساب أو البريد الإلكتروني.</p>
+    <fieldset class="message-fields" aria-labelledby="contact-form-title" disabled>
+      <div class="message-field">
+        <label><span>الاسم الكامل</span><input name="name" autocomplete="name" dir="auto"></label>
+      </div>
+      <div class="message-field">
+        <label><span>البريد الإلكتروني</span><input name="email" type="email" dir="ltr" autocomplete="email"></label>
+      </div>
+      <div class="message-field message-details">
+        <label><span>رسالتك</span><textarea name="message" dir="auto" rows="4"></textarea></label>
+      </div>
+    </fieldset>
+    <button class="button message-submit" type="button" disabled><span class="icon-label"><span class="ri-send-plane-line icon" aria-hidden="true"></span><span class="icon-label-text">إرسال الرسالة</span></span></button>
+  </section>
+        <div class="contact-card">
+          <h3 class="contact-channels">قنوات التواصل</h3>
           <dl class="contact-list">
             <div>
-              <dt><span class="ri-phone-fill" aria-hidden="true"></span><span>الهاتف</span></dt>
-              <dd><a href="tel:+971507432870" aria-label="الهاتف · الإمارات · +971 50 743 2870"><bdi dir="ltr">+971 50 743 2870</bdi></a><a href="tel:+201094077950" aria-label="الهاتف · مصر · +20 109 407 7950"><bdi dir="ltr">+20 109 407 7950</bdi></a></dd>
+              <dt><span class="icon-label"><span class="ri-phone-line icon" aria-hidden="true"></span><span class="icon-label-text">الإمارات</span></span></dt>
+              <dd><a href="tel:+971507432870" aria-label="الهاتف · الإمارات · +971 50 743 2870"><bdi dir="ltr">+971 50 743 2870</bdi></a></dd>
             </div>
             <div>
-              <dt><span class="ri-mail-line" aria-hidden="true"></span><span>البريد الإلكتروني</span></dt>
-              <dd><a href="mailto:info@kmsgroup.ae" dir="ltr">info@kmsgroup.ae</a></dd>
+              <dt><span class="icon-label"><span class="ri-phone-line icon" aria-hidden="true"></span><span class="icon-label-text">مصر</span></span></dt>
+              <dd><a href="tel:+201094077950" aria-label="الهاتف · مصر · +20 109 407 7950"><bdi dir="ltr">+20 109 407 7950</bdi></a></dd>
             </div>
             <div>
-              <dt><span class="ri-map-pin-fill" aria-hidden="true"></span><span>الموقع</span></dt>
-              <dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Ajman%20Free%20Zone">مكتب C1-1F-SF11862، مبنى C1، المنطقة الحرة بعجمان، الإمارات العربية المتحدة.</a></dd>
+              <dt><span class="icon-label"><span class="ri-mail-line icon" aria-hidden="true"></span><span class="icon-label-text">البريد الإلكتروني</span></span></dt>
+              <dd><a href="mailto:info@kmsgroup.ae"><bdi dir="ltr">info@kmsgroup.ae</bdi></a></dd>
             </div>
           </dl>
-          <div class="contact-actions">
-            <a class="button" href="https://wa.me/971507432870"><span>تواصل عبر واتساب</span><span class="ri-arrow-right-line direction-arrow" aria-hidden="true"></span></a>
+          <div class="button-row contact-actions">
+            <a class="text-link" href="https://wa.me/971507432870"><span class="icon-label"><span class="ri-whatsapp-line icon" aria-hidden="true"></span><span class="icon-label-text">محادثة مباشرة على واتساب</span></span></a>
+            <a class="text-link" href="contact/#request">اطلب عرض سعر</a>
           </div>
+          <section class="contact-location" aria-labelledby="contact-location-title">
+            <div class="contact-location-heading">
+              <h3 id="contact-location-title"><span class="icon-label"><span class="ri-map-pin-line icon" aria-hidden="true"></span><span class="icon-label-text">موقع المكتب</span></span></h3>
+              <a class="text-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Ajman%20Free%20Zone%2C%20Ajman">الاتجاهات<span class="ri-arrow-right-up-line icon direction-arrow" aria-hidden="true"></span></a>
+            </div>
+            <address>مكتب C1-1F-SF11862، مبنى C1، المنطقة الحرة بعجمان، الإمارات العربية المتحدة.</address>
+            <iframe class="contact-map" title="خريطة المنطقة الحرة بعجمان" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3603.5626221364337!2d55.450195725389044!3d25.4194472275685!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f5784a7c97153%3A0x2f7b6f7ff376bcb3!2sAjman+Free+Zone!5e0!3m2!1sen!2sae!4v1728997516965!5m2!1sen!2sae" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </section>
         </div>
-        <form class="message-form contact-form" method="post" aria-labelledby="contact-form-title"
-    data-whatsapp="https://wa.me/971507432870" data-text-error="أدخل اسمًا من حرفين على الأقل ورسالة من 10 أحرف على الأقل.">
-    <h3 id="contact-form-title">أرسل لنا رسالة</h3>
-    <div class="message-fields">
-      <label><span>الاسم الكامل</span><input name="name" autocomplete="name" required minlength="2" maxlength="80"></label>
-      <label><span>البريد الإلكتروني</span><input name="email" type="email" dir="ltr" autocomplete="email" required maxlength="254"></label>
-      <label class="message-details"><span>رسالتك</span><textarea name="message" rows="5" required minlength="10" maxlength="800"></textarea></label>
-    </div>
-    <button class="button message-submit" type="submit" disabled>افتح الرسالة في واتساب <span class="ri-whatsapp-line" aria-hidden="true"></span></button>
-    <noscript><p class="contact-form-fallback"><a class="text-link" href="https://wa.me/971507432870">تواصل عبر واتساب</a></p></noscript>
-  </form>
       </div>
     </div>
   </section>
   </main>
   <footer class="footer">
     <div class="wrap footer-inner">
-      <div><p class="eyebrow">كي إم أس انفستمنت جروب</p><p>عجمان، الإمارات العربية المتحدة</p></div>
-      <a href="#top"><span class="icon-label"><span class="ri-arrow-up-line" aria-hidden="true"></span><span>شاهد المقدمة مجددًا</span></span></a>
+      <div class="footer-brand"><p>كي إم أس انفستمنت جروب</p><p>عجمان، الإمارات العربية المتحدة</p></div>
+      <nav class="footer-nav" aria-label="روابط أسفل الصفحة">
+        <ul>
+          <li><a href="./" aria-current="page">الرئيسية</a></li>
+          <li><a href="about/">عن المجموعة</a></li>
+          <li><a href="sectors/">القطاعات</a></li>
+          <li><a href="contact/">تواصل معنا</a></li>
+        </ul>
+      </nav>
+      <div class="footer-contact">
+        <ul>
+          <li><a href="tel:+971507432870" aria-label="الهاتف · +971 50 743 2870"><bdi dir="ltr">+971 50 743 2870</bdi></a></li>
+          <li><a href="mailto:info@kmsgroup.ae"><bdi dir="ltr">info@kmsgroup.ae</bdi></a></li>
+        </ul>
+      </div>
     </div>
   </footer>
+  <a class="back-to-top" href="#top" aria-label="العودة لأعلى الصفحة"><span class="ri-arrow-up-line icon" aria-hidden="true"></span></a>
 </body>
 </html>

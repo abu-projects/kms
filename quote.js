@@ -1,3 +1,5 @@
+import { clearFieldError, validateForm } from './form-validation.js';
+
 {
   const form = document.querySelector('.quote-form');
   const name = form.elements.namedItem('name');
@@ -10,6 +12,7 @@
   const preview = review.querySelector('.quote-preview');
   const send = review.querySelector('a');
   const placeholder = service.options[0];
+  const chooseService = placeholder.textContent;
   const groups = new Map(Array.from(service.querySelectorAll('optgroup'), (group) => [group.dataset.sector, group]));
 
   function clearReview() {
@@ -23,6 +26,7 @@
     service.replaceChildren(placeholder);
     if (group) service.append(group);
     service.disabled = !group;
+    placeholder.textContent = group ? chooseService : service.dataset.chooseSectorFirst;
     service.value = selected;
     if (service.selectedIndex < 0) service.selectedIndex = 0;
   }
@@ -37,11 +41,12 @@
 
   sector.addEventListener('change', () => {
     filterServices();
+    clearFieldError(service);
     clearReview();
   });
 
   form.addEventListener('input', (event) => {
-    if ([name, phone, details].includes(event.target)) event.target.setCustomValidity('');
+    clearFieldError(event.target);
     clearReview();
   });
 
@@ -50,10 +55,15 @@
     const phoneValue = normalizePhone(phone.value.trim());
     const digitCount = phoneValue.replace(/[^0-9]/g, '').length;
     const validPhone = /^\+?[0-9 ()-]+$/.test(phoneValue) && digitCount >= 7 && digitCount <= 15;
-    name.setCustomValidity(name.value.trim().length >= 2 ? '' : form.dataset.textError);
-    details.setCustomValidity(details.value.trim().length >= 12 ? '' : form.dataset.textError);
-    phone.setCustomValidity(validPhone ? '' : form.dataset.phoneError);
-    if (!form.reportValidity()) return;
+    const errors = new Map();
+    if (name.value && name.value.trim().length < name.minLength) {
+      errors.set(name, form.dataset.nameError);
+    }
+    if (details.value && details.value.trim().length < details.minLength) {
+      errors.set(details, form.dataset.detailsError);
+    }
+    if (phone.value && !validPhone) errors.set(phone, form.dataset.phoneError);
+    if (!validateForm(form, errors)) return;
 
     const message = [
       form.dataset.quoteTitle,
@@ -71,11 +81,15 @@
     send.focus();
   });
 
-  const requestedService = new URLSearchParams(location.search).get('service');
+  const params = new URLSearchParams(location.search);
+  const requestedSector = params.get('sector');
+  const requestedService = params.get('service');
   const requestedOption = Array.from(service.options).find((option) => option.value === requestedService);
-  if (requestedOption?.parentElement.dataset.sector) {
-    sector.value = requestedOption.parentElement.dataset.sector;
-  }
+  const serviceSector = requestedOption?.parentElement.dataset.sector;
+  if (serviceSector) sector.value = serviceSector;
+  else if (groups.has(requestedSector)) sector.value = requestedSector;
+
   filterServices(requestedOption?.value ?? service.value);
+  form.noValidate = true;
   submit.disabled = false;
 }

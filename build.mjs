@@ -37,11 +37,11 @@ function context(page, language) {
 }
 
 function icon(name, className = '') {
-  return `<span class="ri-${name}${className ? ' ' + className : ''}" aria-hidden="true"></span>`;
+  return `<span class="ri-${name} icon${className ? ' ' + className : ''}" aria-hidden="true"></span>`;
 }
 
 function iconLabel(name, label) {
-  return `<span class="icon-label">${icon(name)}<span>${escape(label)}</span></span>`;
+  return `<span class="icon-label">${icon(name)}<span class="icon-label-text">${escape(label)}</span></span>`;
 }
 
 function button(href, label, contextLabel = '') {
@@ -49,13 +49,16 @@ function button(href, label, contextLabel = '') {
   return `<a class="button" href="${escape(href)}"${accessibleLabel}><span>${escape(label)}</span>${icon('arrow-right-line', 'direction-arrow')}</a>`;
 }
 
-function header({ page, t, route, language, other }) {
+function header({ page, t, route, language, other, sector }) {
   const home = page === 'home';
+  const quoteHref = page === 'contact' ? '#request'
+    : route('contact', sector ? `?sector=${sector.id}#request` : '#request');
   const links = pages.map((to) => {
     if (to === 'sectors') {
-      return `<details class="sector-nav">
+      return `<details class="sector-nav${page === 'sectors' || sector ? ' is-current' : ''}">
           <summary>${iconLabel(pageIcons.sectors, t.sectors)}${icon('arrow-down-s-line', 'sector-nav-arrow')}</summary>
           <ul class="sector-nav-list">
+            <li><a href="${route('sectors')}"${page === 'sectors' ? ' aria-current="page"' : ''}>${iconLabel(pageIcons.sectors, t.allSectors)}</a></li>
             ${sectors.map(({ id, [language]: sector }) => `<li><a href="${route(id)}"${id === page ? ' aria-current="page"' : ''}>${iconLabel(sectorIcons[id], sector.title)}</a></li>`).join('\n            ')}
           </ul>
         </details>`;
@@ -72,18 +75,29 @@ function header({ page, t, route, language, other }) {
         ${links}
       </nav>
       <div class="header-actions">
-        <a class="language" href="${route(page, '', other)}" lang="${other}" hreflang="${other}" aria-label="${escape(t.languageLabel)}">${escape(t.language)}</a>
-        <a class="nav-quote" href="${page === 'contact' ? '#request' : route('contact', '#request')}"><span>${escape(t.quote.title)}</span>${icon('arrow-right-up-line', 'direction-arrow')}</a>
+        <a class="language" href="${route(page, '', other)}" lang="${other}" hreflang="${other}" aria-label="${escape(t.language + ' · ' + t.languageLabel)}">${escape(t.language)}</a>
+        <a class="nav-quote" href="${quoteHref}"><span>${escape(t.quote.title)}</span>${icon('arrow-right-up-line', 'direction-arrow')}</a>
       </div>
     </div>
   </header>`;
 }
 
 function footer({ t, page, route }) {
+  const phone = company.phones[0];
   return `<footer class="footer"${page === 'home' || page === 'contact' ? '' : ' id="contact"'}>
     <div class="wrap footer-inner">
-      <div><p class="eyebrow">${escape(t.siteName)}</p><p>${escape(t.location)}</p></div>
-      <a href="${page === 'home' ? '#top' : route('home')}">${iconLabel('arrow-up-line', t.replay)}</a>
+      <div class="footer-brand"><p>${escape(t.siteName)}</p><p>${escape(t.location)}</p></div>
+      <nav class="footer-nav" aria-label="${escape(t.footerNav)}">
+        <ul>
+          ${pages.map((to) => `<li><a href="${route(to)}"${to === page ? ' aria-current="page"' : ''}>${escape(t[to])}</a></li>`).join('\n          ')}
+        </ul>
+      </nav>
+      <div class="footer-contact">
+        <ul>
+          <li><a href="tel:${escape(phone.number)}" aria-label="${escape(t.call + ' · ' + phone.display)}"><bdi dir="ltr">${escape(phone.display)}</bdi></a></li>
+          <li><a href="mailto:${escape(company.email)}"><bdi dir="ltr">${escape(company.email)}</bdi></a></li>
+        </ul>
+      </div>
     </div>
   </footer>`;
 }
@@ -108,13 +122,14 @@ function flight({ t, asset, language, route }) {
   return `<section class="flight" aria-labelledby="flight-title">
     <div class="flight-stage">
       <div class="scenery" aria-hidden="true">
-        ${photos.map(([kind, file], index) => `<img class="shot shot-${kind}${index > 2 ? ' portal-shot' : ''}" src="${asset(file)}" alt=""${index === 0 ? ' fetchpriority="high"' : index > 2 ? ' fetchpriority="low"' : ''} decoding="async">`).join('\n        ')}
+        ${photos.map(([kind, file], index) => `<img class="shot shot-${kind}${index > 2 ? ' portal-shot' : ''}" src="${asset(file)}" alt="" fetchpriority="${index === 0 ? 'high' : index === 1 ? 'auto' : 'low'}" decoding="async">`).join('\n        ')}
         <div class="shot-shade"></div>
         <div class="pass-through"></div>
       </div>
       <div class="flight-title">
         <p class="eyebrow">${escape(t.location)}</p>
-        <h1 id="flight-title"><span>${escape(t.flightTitle[0])}</span><em>${escape(t.flightTitle[1])}</em></h1>
+        <h1 id="flight-title"><span>${escape(t.flightTitle[0])}</span>
+          <em>${escape(t.flightTitle[1])}</em></h1>
         <div class="flight-explore">${button('#sectors', t.explore)}</div>
       </div>
       ${scenes.join('\n      ')}
@@ -131,7 +146,7 @@ function flight({ t, asset, language, route }) {
 }
 
 function steps(t) {
-  return `<section class="wrap content-block" aria-labelledby="process-title">
+  return `<section class="wrap content-block about-process" aria-labelledby="process-title">
     <h2 class="section-title" id="process-title">${escape(t.processTitle)}</h2>
     <ol class="editorial-grid process">
       ${t.process.map(([title, summary]) => `<li><h3>${escape(title)}</h3><p>${escape(summary)}</p></li>`).join('\n      ')}
@@ -139,41 +154,45 @@ function steps(t) {
   </section>`;
 }
 
-function contactSection({ t, language, asset, page }) {
+function contactSection({ t, language, asset, page, route }) {
   const home = page === 'home';
   const heading = home ? 'h2' : 'h1';
   const channelsHeading = home ? 'h3' : 'h2';
+  const image = `<div class="contact-image">
+          <img src="${asset('facade.webp')}" alt="" width="1672" height="941" fetchpriority="high" decoding="async">
+        </div>`;
   return `<section class="contact-section${home ? ' home-contact' : ''}" id="contact" aria-labelledby="contact-title" tabindex="-1">
     <div class="wrap contact-wrap">
       <div class="contact-heading">
-        <p class="contact-brand">${escape(t.siteName)}</p>
         <${heading} id="contact-title">${escape(t.contact)}</${heading}>
         <p class="contact-intro">${escape(t.contactIntro)}</p>
       </div>
       <div class="contact-layout">
-        <div class="contact-details">
+        ${home ? `${contactForm(t)}\n        ` : ''}<div class="contact-card">
           <${channelsHeading} class="contact-channels">${escape(t.channels)}</${channelsHeading}>
           <dl class="contact-list">
+            ${company.phones.map(({ country, number, display }) => `<div>
+              <dt>${iconLabel('phone-line', country[language])}</dt>
+              <dd><a href="tel:${escape(number)}" aria-label="${escape(`${t.call} · ${country[language]} · ${display}`)}"><bdi dir="ltr">${escape(display)}</bdi></a></dd>
+            </div>`).join('\n            ')}
             <div>
-              <dt>${icon('phone-fill')}<span>${escape(t.call)}</span></dt>
-              <dd>${company.phones.map(({ country, number, display }) => `<a href="tel:${escape(number)}" aria-label="${escape(`${t.call} · ${country[language]} · ${display}`)}"><bdi dir="ltr">${escape(display)}</bdi></a>`).join('')}</dd>
-            </div>
-            <div>
-              <dt>${icon('mail-line')}<span>${escape(t.email)}</span></dt>
-              <dd><a href="mailto:${escape(company.email)}" dir="ltr">${escape(company.email)}</a></dd>
-            </div>
-            <div>
-              <dt>${icon('map-pin-fill')}<span>${escape(t.address)}</span></dt>
-              <dd><a href="${escape(company.map)}">${escape(company.address[language])}</a></dd>
+              <dt>${iconLabel('mail-line', t.email)}</dt>
+              <dd><a href="mailto:${escape(company.email)}"><bdi dir="ltr">${escape(company.email)}</bdi></a></dd>
             </div>
           </dl>
-          <div class="contact-actions">
-            ${button(company.whatsapp, t.directContact)}
+          <div class="button-row contact-actions">
+            <a class="text-link" href="${escape(company.whatsapp)}">${iconLabel('whatsapp-line', t.directContact)}</a>
+            <a class="text-link" href="${home ? route('contact', '#request') : '#request'}">${escape(t.quote.title)}</a>
           </div>
-        </div>
-        ${home ? contactForm(t) : `<div class="contact-image">
-          <img src="${asset('facade.webp')}" alt="" width="1672" height="941" fetchpriority="high" decoding="async">
-        </div>`}
+          <section class="contact-location" aria-labelledby="contact-location-title">
+            <div class="contact-location-heading">
+              <${channelsHeading} id="contact-location-title">${iconLabel('map-pin-line', t.address)}</${channelsHeading}>
+              <a class="text-link" href="${escape(company.map.directions)}">${escape(t.mapAction)}${icon('arrow-right-up-line', 'direction-arrow')}</a>
+            </div>
+            <address>${escape(company.address[language])}</address>
+            <iframe class="contact-map" title="${escape(t.mapTitle)}" src="${escape(company.map.embed)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </section>
+        </div>${home ? '' : `\n        ${image}`}
       </div>
     </div>
   </section>`;
@@ -181,17 +200,26 @@ function contactSection({ t, language, asset, page }) {
 
 function contactForm(t) {
   const f = t.contactForm;
-  return `<form class="message-form contact-form" method="post" aria-labelledby="contact-form-title"
-    data-whatsapp="${escape(company.whatsapp)}" data-text-error="${escape(f.textError)}">
+  return `<section class="message-form contact-form" aria-labelledby="contact-form-title" aria-describedby="contact-form-intro">
     <h3 id="contact-form-title">${escape(f.title)}</h3>
-    <div class="message-fields">
-      <label><span>${escape(f.name)}</span><input name="name" autocomplete="name" required minlength="2" maxlength="80"></label>
-      <label><span>${escape(t.email)}</span><input name="email" type="email" dir="ltr" autocomplete="email" required maxlength="254"></label>
-      <label class="message-details"><span>${escape(f.message)}</span><textarea name="message" rows="5" required minlength="10" maxlength="800"></textarea></label>
-    </div>
-    <button class="button message-submit" type="submit" disabled>${escape(f.send)} ${icon('whatsapp-line')}</button>
-    <noscript><p class="contact-form-fallback"><a class="text-link" href="${escape(company.whatsapp)}">${escape(t.directContact)}</a></p></noscript>
-  </form>`;
+    <p class="form-intro" id="contact-form-intro">${escape(f.intro)}</p>
+    <fieldset class="message-fields" aria-labelledby="contact-form-title" disabled>
+      <div class="message-field">
+        <label><span>${escape(f.name)}</span><input name="name" autocomplete="name" dir="auto"></label>
+      </div>
+      <div class="message-field">
+        <label><span>${escape(t.email)}</span><input name="email" type="email" dir="ltr" autocomplete="email"></label>
+      </div>
+      <div class="message-field message-details">
+        <label><span>${escape(f.message)}</span><textarea name="message" dir="auto" rows="4"></textarea></label>
+      </div>
+    </fieldset>
+    <button class="button message-submit" type="button" disabled>${iconLabel('send-plane-line', f.send)}</button>
+  </section>`;
+}
+
+function fieldError(id) {
+  return `<p class="field-error" id="${id}" data-field-error aria-live="polite"></p>`;
 }
 
 function quoteSection({ t, language }) {
@@ -200,37 +228,55 @@ function quoteSection({ t, language }) {
     <div class="wrap quote-layout">
       <div class="quote-copy">
         <h2 id="request-title">${escape(q.title)}</h2>
-        <p>${escape(q.intro)}</p>
+        <p id="quote-intro">${escape(q.intro)}</p>
       </div>
-      <form class="message-form quote-form" method="post" data-whatsapp="${escape(company.whatsapp)}"
-        data-quote-title="${escape(q.title)}" data-phone-error="${escape(q.phoneError)}" data-text-error="${escape(q.textError)}">
+      <form class="message-form quote-form" method="post" aria-labelledby="request-title" data-whatsapp="${escape(company.whatsapp)}"
+        data-quote-title="${escape(q.title)}" data-phone-error="${escape(q.phoneError)}"
+        data-name-error="${escape(t.contactForm.nameError)}" data-details-error="${escape(q.detailsError)}"
+        data-required-error="${escape(t.requiredError)}">
+        <p class="form-note">${escape(t.requiredNote)}</p>
         <div class="message-fields">
-          <label><span>${escape(q.name)}</span><input name="name" autocomplete="name" required minlength="2" maxlength="80"></label>
-          <label><span>${escape(q.phone)}</span><input name="phone" type="tel" dir="ltr" autocomplete="tel" required maxlength="25"></label>
-          <label><span>${escape(q.sector)}</span>
-            <select name="sector" required>
-              <option value="">${escape(q.chooseSector)}</option>
-              ${sectors.map((sector) => `<option value="${sector.id}">${escape(sector[language].title)}</option>`).join('\n              ')}
-            </select>
-          </label>
-          <label><span>${escape(q.service)}</span>
-            <select name="service" required>
-              <option value="">${escape(q.chooseService)}</option>
-              ${sectors.map((sector) => `<optgroup label="${escape(sector[language].title)}" data-sector="${sector.id}">
-                ${sector[language].services.map(([title], index) => `<option value="${sector.id}-${index + 1}">${escape(title)}</option>`).join('\n                ')}
-              </optgroup>`).join('\n              ')}
-            </select>
-          </label>
-          <label class="message-details"><span>${escape(q.details)}</span>
-            <textarea name="details" rows="4" minlength="12" maxlength="800" required aria-describedby="quote-hint"></textarea>
+          <div class="message-field">
+            <label><span>${escape(q.name)}</span><input name="name" autocomplete="name" dir="auto" required minlength="2" maxlength="80" aria-describedby="quote-name-error"></label>
+            ${fieldError('quote-name-error')}
+          </div>
+          <div class="message-field">
+            <label><span>${escape(q.phone)}</span><input name="phone" type="tel" dir="ltr" autocomplete="tel" required maxlength="25" aria-describedby="quote-phone-error"></label>
+            ${fieldError('quote-phone-error')}
+          </div>
+          <div class="message-field">
+            <label><span>${escape(q.sector)}</span>
+              <select name="sector" required aria-describedby="quote-sector-error">
+                <option value="">${escape(q.chooseSector)}</option>
+                ${sectors.map((sector) => `<option value="${sector.id}">${escape(sector[language].title)}</option>`).join('\n                ')}
+              </select>
+            </label>
+            ${fieldError('quote-sector-error')}
+          </div>
+          <div class="message-field">
+            <label><span>${escape(q.service)}</span>
+              <select name="service" required aria-describedby="quote-service-error" data-choose-sector-first="${escape(q.chooseSectorFirst)}">
+                <option value="">${escape(q.chooseService)}</option>
+                ${sectors.map((sector) => `<optgroup label="${escape(sector[language].title)}" data-sector="${sector.id}">
+                  ${sector[language].services.map(([title], index) => `<option value="${sector.id}-${index + 1}">${escape(title)}</option>`).join('\n                  ')}
+                </optgroup>`).join('\n                  ')}
+              </select>
+            </label>
+            ${fieldError('quote-service-error')}
+          </div>
+          <div class="message-field message-details">
+            <label><span>${escape(q.details)}</span>
+              <textarea name="details" dir="auto" rows="4" minlength="12" maxlength="800" required aria-describedby="quote-hint quote-details-error"></textarea>
+            </label>
             <span class="field-hint" id="quote-hint">${escape(q.hint)}</span>
-          </label>
+            ${fieldError('quote-details-error')}
+          </div>
         </div>
-        <button class="button message-submit" type="submit" disabled>${escape(q.prepare)} ${icon('arrow-right-line', 'direction-arrow')}</button>
+        <button class="button message-submit" type="submit" disabled><span>${escape(q.prepare)}</span>${icon('arrow-right-line', 'direction-arrow')}</button>
         <div class="quote-review" hidden>
           <h3>${escape(q.review)}</h3>
           <p class="quote-preview" dir="auto"></p>
-          <a class="button" target="_blank" rel="noopener noreferrer" aria-describedby="quote-hint">${escape(q.send)} ${icon('whatsapp-line')}</a>
+          <a class="button" target="_blank" rel="noopener noreferrer" aria-describedby="quote-intro">${iconLabel('whatsapp-line', q.send)}</a>
         </div>
         <noscript><p><a class="text-link" href="${company.whatsapp}">${escape(q.offline)}</a></p></noscript>
       </form>
@@ -253,7 +299,7 @@ function homeServices({ t, route, language, asset }) {
           <p>${escape(sector.intro)}</p>
           <ul class="chapter-services">
             ${sector.services.map(([title, description], index) => `<li>
-              <h4><a href="${route(id, '#' + serviceId(id, index))}">${escape(title)} ${icon('arrow-right-line', 'direction-arrow')}</a></h4>
+              <h4><a href="${route(id, '#' + serviceId(id, index))}"><span>${escape(title)}</span>${icon('arrow-right-line', 'direction-arrow')}</a></h4>
               <p>${escape(description)}</p>
             </li>`).join('\n            ')}
           </ul>
@@ -270,7 +316,7 @@ function home(c) {
     <section class="intro wrap" id="about" aria-labelledby="about-title" tabindex="-1">
       <div class="intro-copy">
         <p class="eyebrow">${escape(t.siteName)}</p>
-        <h2 id="about-title"><span>${escape(t.homeTitle[0])}</span><em>${escape(t.homeTitle[1])}</em></h2>
+        <h2 id="about-title"><span>${escape(t.homeTitle[0])}</span> <em>${escape(t.homeTitle[1])}</em></h2>
         <p class="summary">${escape(t.homeIntro)}</p>
         <div class="button-row">${button('#sectors', t.explore)}<a class="text-link" href="${route('about')}">${escape(t.moreAbout)}</a></div>
       </div>
@@ -295,14 +341,19 @@ function about(c) {
     ${pageTitle(t, t.about, t.aboutIntro)}
     <section class="wrap about-feature content-block" aria-label="${escape(t.about)}">
       <div class="architecture"><img src="${asset('entrance.webp')}" alt="${escape(t.imageAlt)}" width="1122" height="1402"></div>
-      <div class="prose">
-        <h2>${escape(t.missionTitle)}</h2><p>${escape(t.mission)}</p>
-        <h2>${escape(t.visionTitle)}</h2><p>${escape(t.vision)}</p>
-        <h2>${escape(t.operatingTitle)}</h2><p>${escape(t.operating)}</p>
-        ${button(route('sectors'), t.explore)}
+      <div class="prose about-copy">
+        <div><h2>${escape(t.missionTitle)}</h2><p>${escape(t.mission)}</p></div>
+        <div><h2>${escape(t.visionTitle)}</h2><p>${escape(t.vision)}</p></div>
+        <div><h2>${escape(t.operatingTitle)}</h2><p>${escape(t.operating)}</p></div>
       </div>
     </section>
     ${steps(t)}
+    <div class="wrap">
+      <div class="page-actions button-row">
+        ${button(route('sectors'), t.explore)}
+        <a class="text-link" href="${route('contact')}">${escape(t.contact)}</a>
+      </div>
+    </div>
   </main>`;
 }
 
@@ -335,8 +386,8 @@ function sectorServices({ t, route }, id, services, heading, showDetails = false
   return `<ul class="service-list" aria-label="${escape(t.services)}">
     ${services.map(([title, description, details], index) => {
       const key = serviceId(id, index);
-      return `<li id="${key}">
-        <${heading}><a class="text-link" href="${route('contact', `?service=${key}#request`)}">${escape(title)} ${icon('arrow-right-up-line', 'direction-arrow')}</a></${heading}>
+      return `<li id="${key}" tabindex="-1">
+        <${heading}><a class="text-link service-link" href="${route('contact', `?service=${key}#request`)}"><span>${escape(title)}</span>${icon('arrow-right-up-line', 'direction-arrow')}</a></${heading}>
         <p>${escape(description)}</p>
         ${showDetails ? `<p>${escape(details)}</p>` : ''}
       </li>`;
@@ -345,12 +396,12 @@ function sectorServices({ t, route }, id, services, heading, showDetails = false
 }
 
 function sectorPage(c) {
-  const { t, asset, language, sector } = c;
+  const { t, asset, language, sector, route } = c;
   const { title, intro, services, preparation } = sector[language];
   return `<main class="website inner-site" id="main-content" tabindex="-1">
     ${pageTitle(t, title, intro)}
     <div class="wrap">
-      <div class="sector-detail">
+      <div class="sector-detail sector-profile">
         ${sectorImage(asset, sector.image)}
         <div class="prose">${sectorServices(c, sector.id, services, 'h2', true)}</div>
       </div>
@@ -360,6 +411,10 @@ function sectorPage(c) {
           ${preparation.map((item) => `<li>${escape(item)}</li>`).join('\n          ')}
         </ul>
       </section>
+      <div class="page-actions button-row">
+        ${button(route('contact', `?sector=${sector.id}#request`), t.quote.title, title)}
+        <a class="text-link" href="${route('sectors', '#' + sector.id)}">${escape(t.allSectors)}</a>
+      </div>
     </div>
   </main>`;
 }
@@ -382,7 +437,6 @@ function pageHtml(c) {
   const siteScript = posix.relative(c.directory || '.', 'site.js');
   const animation = posix.relative(c.directory || '.', 'experience.js');
   const quoteScript = posix.relative(c.directory || '.', 'quote.js');
-  const contactScript = posix.relative(c.directory || '.', 'contact.js');
   return `<!doctype html>
 <html lang="${language}" dir="${language === 'ar' ? 'rtl' : 'ltr'}">
 <head>
@@ -393,20 +447,19 @@ function pageHtml(c) {
   <title>${escape(title)}</title>
   <link rel="alternate" hreflang="${other}" href="${route(page, '', other)}">
   <link rel="icon" href="${asset('kms-logo.png')}" type="image/png">
-  ${isHome ? `<link rel="preload" href="${asset('clouds.webp')}" as="image">
-  <link rel="preload" href="${asset('entrance.webp')}" as="image" fetchpriority="low">` : ''}
+  ${isHome ? `<link rel="preload" href="${asset('clouds.webp')}" as="image" fetchpriority="high">` : ''}
   <link rel="stylesheet" href="${asset('remixicon.css')}">
   <link rel="stylesheet" href="${core}">
   <script src="${siteScript}" defer></script>
-  ${page === 'contact' ? `<script src="${quoteScript}" defer></script>` : ''}
-  ${isHome ? `<script src="${contactScript}" defer></script>
-  <script src="${animation}" defer></script>` : ''}
+  ${page === 'contact' ? `<script src="${quoteScript}" type="module"></script>` : ''}
+  ${isHome ? `<script src="${animation}" defer></script>` : ''}
 </head>
 <body id="top">
-  <a class="access-link" href="${isHome ? '#about' : '#main-content'}">${escape(isHome ? t.skip : t.skipContent)}</a>
+  <a class="access-link${isHome ? ' skip-flight' : ''}" href="${isHome ? '#about' : '#main-content'}">${escape(isHome ? t.skip : t.skipContent)}</a>
   ${header(c)}
   ${render(c)}
   ${footer(c)}
+  <a class="back-to-top" href="#top" aria-label="${escape(t.backToTop)}">${icon('arrow-up-line')}</a>
 </body>
 </html>
 `;
