@@ -49,27 +49,39 @@
 </g>
 </svg></span>
       </a>
-      <nav class="main-nav" aria-label="التنقل الرئيسي">
-        <a href="../../"><span class="icon-label"><span class="ri-home-4-line icon" aria-hidden="true"></span><span class="icon-label-text">الرئيسية</span></span></a>
-        <a href="../../about/"><span class="icon-label"><span class="ri-information-line icon" aria-hidden="true"></span><span class="icon-label-text">عن المجموعة</span></span></a>
-        <details class="sector-nav is-current">
-          <summary><span class="icon-label"><span class="ri-building-2-line icon" aria-hidden="true"></span><span class="icon-label-text">القطاعات</span></span><span class="ri-arrow-down-s-line icon sector-nav-arrow" aria-hidden="true"></span></summary>
-          <ul class="sector-nav-list">
-            <li><a href="../"><span class="icon-label"><span class="ri-building-2-line icon" aria-hidden="true"></span><span class="icon-label-text">جميع القطاعات</span></span></a></li>
-            <li><a href="../investment/"><span class="icon-label"><span class="ri-line-chart-line icon" aria-hidden="true"></span><span class="icon-label-text">الاستثمار والخدمات المالية</span></span></a></li>
-            <li><a href="../construction/"><span class="icon-label"><span class="ri-building-line icon" aria-hidden="true"></span><span class="icon-label-text">المقاولات وإدارة المشاريع</span></span></a></li>
-            <li><a href="./" aria-current="page"><span class="icon-label"><span class="ri-ruler-2-line icon" aria-hidden="true"></span><span class="icon-label-text">الهندسة والتصميم</span></span></a></li>
-            <li><a href="../trade/"><span class="icon-label"><span class="ri-ship-2-line icon" aria-hidden="true"></span><span class="icon-label-text">التجارة الدولية</span></span></a></li>
-          </ul>
-        </details>
-        <a href="../../contact/"><span class="icon-label"><span class="ri-contacts-line icon" aria-hidden="true"></span><span class="icon-label-text">تواصل معنا</span></span></a>
-      </nav>
-      <div class="header-actions">
-        <a class="language" href="../../en/sectors/engineering/" lang="en" hreflang="en" aria-label="EN · Switch to English">EN</a>
-        <a class="nav-quote" href="../../contact/?sector=engineering#request"><span>اطلب عرض سعر</span><span class="ri-arrow-right-up-line icon direction-arrow" aria-hidden="true"></span></a>
+      <div class="header-navigation">
+        <nav class="main-nav" aria-label="التنقل الرئيسي">
+          <a href="../../"><span class="icon-label"><span class="ri-home-4-line icon" aria-hidden="true"></span><span class="icon-label-text">الرئيسية</span></span></a>
+          <a href="../../about/"><span class="icon-label"><span class="ri-information-line icon" aria-hidden="true"></span><span class="icon-label-text">عن المجموعة</span></span></a>
+          <details class="sector-nav is-current">
+            <summary><span class="icon-label"><span class="ri-building-2-line icon" aria-hidden="true"></span><span class="icon-label-text">القطاعات</span></span><span class="ri-arrow-down-s-line icon sector-nav-arrow" aria-hidden="true"></span></summary>
+            <ul class="sector-nav-list">
+              <li><a href="../"><span class="icon-label"><span class="ri-building-2-line icon" aria-hidden="true"></span><span class="icon-label-text">جميع القطاعات</span></span></a></li>
+              <li><a href="../investment/"><span class="icon-label"><span class="ri-line-chart-line icon" aria-hidden="true"></span><span class="icon-label-text">الاستثمار والخدمات المالية</span></span></a></li>
+              <li><a href="../construction/"><span class="icon-label"><span class="ri-building-line icon" aria-hidden="true"></span><span class="icon-label-text">المقاولات وإدارة المشاريع</span></span></a></li>
+              <li><a href="./" aria-current="page"><span class="icon-label"><span class="ri-ruler-2-line icon" aria-hidden="true"></span><span class="icon-label-text">الهندسة والتصميم</span></span></a></li>
+              <li><a href="../trade/"><span class="icon-label"><span class="ri-ship-2-line icon" aria-hidden="true"></span><span class="icon-label-text">التجارة الدولية</span></span></a></li>
+            </ul>
+          </details>
+          <a href="../../contact/"><span class="icon-label"><span class="ri-contacts-line icon" aria-hidden="true"></span><span class="icon-label-text">تواصل معنا</span></span></a>
+        </nav>
+        <div class="header-actions">
+          <a class="language" href="../../en/sectors/engineering/" lang="en" hreflang="en" aria-label="EN · Switch to English">EN</a>
+          <a class="nav-quote" href="../../contact/?sector=engineering#request"><span>اطلب عرض سعر</span><span class="ri-arrow-right-up-line icon direction-arrow" aria-hidden="true"></span></a>
+        </div>
       </div>
+      <button class="menu-toggle" type="button" aria-haspopup="dialog" aria-controls="mobile-menu" hidden><span class="ri-menu-line icon" aria-hidden="true"></span><span>القائمة</span></button>
     </div>
   </header>
+  <dialog class="mobile-menu" id="mobile-menu" aria-labelledby="mobile-menu-title">
+    <div class="mobile-menu-header">
+      <h2 id="mobile-menu-title">القائمة</h2>
+      <form method="dialog">
+        <button class="menu-close" type="submit" aria-label="إغلاق القائمة" autofocus><span class="ri-close-line icon" aria-hidden="true"></span></button>
+      </form>
+    </div>
+    <div class="mobile-menu-content"></div>
+  </dialog>
   <main class="website inner-site" id="main-content" tabindex="-1">
     <section class="page-title wrap"><p class="eyebrow">كي إم أس انفستمنت جروب</p>
     <h1>الهندسة والتصميم</h1><p class="section-lead">نطوّر حلولًا عمرانية وداخلية تنطلق من استخدام المكان، وتراعي حركة الناس والخامات وإمكانية التنفيذ.</p>

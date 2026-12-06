@@ -78,7 +78,7 @@ button, input, select, textarea { font: inherit; }
 img { display: block; max-width: 100%; }
 h1, h2, h3, h4, p { margin: 0; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
-:where(.flight, .footer, .quote-copy, .topbar:not(.over-paper)) :focus-visible {
+:where(.flight, .footer, .quote-copy, .topbar:not(.over-paper), .mobile-menu) :focus-visible {
   outline-color: var(--light-gold);
 }
 section[tabindex="-1"]:focus-visible { outline-offset: -2px; }
@@ -141,6 +141,8 @@ body:has(.topbar.over-paper) .skip-flight:not(:focus) {
   border-block-end: 1px solid transparent;
 }
 .brand, .header-actions, .main-nav { display: flex; align-items: center; }
+.header-navigation { display: contents; }
+.menu-toggle, .mobile-menu { display: none; }
 .brand { justify-self: start; }
 .brand-mark {
   display: grid;
@@ -742,29 +744,108 @@ html[lang="ar"] :is(.flight-title h1, .intro h2) { letter-spacing: 0; }
 
 @media (max-width: 64rem) {
   :root { --header-height: 6rem; }
+  :root:has(.menu-toggle:not([hidden])) { --header-height: 4rem; }
+  :root:has(.mobile-menu[open]) { overflow: hidden; }
   .header-inner { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 3.25rem 1fr; gap: 0 .8rem; }
-  .brand, .header-actions { grid-row: 1; }
+  .header-inner:has(.menu-toggle:not([hidden])) { grid-template-rows: auto; }
+  .brand, .topbar .header-actions { grid-row: 1; }
   .brand-mark { width: 5.25rem; height: 3.15rem; }
-  .main-nav {
+  .topbar .main-nav {
     grid-row: 2;
     grid-column: 1 / -1;
     justify-content: center;
     gap: clamp(.7rem, 3vw, 1.8rem);
   }
-  .main-nav :is(a, summary), .header-actions a { font-size: 1rem; }
-  .main-nav summary:focus-visible { outline-offset: -2px; }
-  .sector-nav { position: static; }
-  .sector-nav-list { inset-inline-start: var(--header-gutter); }
+  .topbar :is(.main-nav a, .main-nav summary, .header-actions a) { font-size: 1rem; }
+  .topbar .main-nav summary:focus-visible { outline-offset: -2px; }
+  .topbar .sector-nav { position: static; }
+  .topbar .sector-nav-list { inset-inline-start: var(--header-gutter); }
+
+  .menu-toggle:not([hidden]), .menu-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+    min-block-size: 2.75rem;
+    min-inline-size: 2.75rem;
+    padding-inline: .65rem;
+    border: 1px solid currentColor;
+    background: transparent;
+    color: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .menu-toggle { justify-self: end; }
+  .menu-toggle .icon, .menu-close .icon { font-size: 1.5rem; }
+  .mobile-menu[open] {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    inline-size: 100%;
+    block-size: 100dvh;
+    max-inline-size: none;
+    max-block-size: none;
+    margin: 0;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    border: 0;
+    overflow: hidden;
+    background:
+      linear-gradient(180deg, rgb(0 27 63 / .9), rgb(0 27 63 / .76) 48%, rgb(0 27 63 / .6)),
+      url('assets/clouds.webp') 55% center / cover no-repeat var(--deep);
+    color: var(--paper);
+  }
+  .mobile-menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-inline: var(--gutter);
+    padding-block: .65rem;
+    border-block-end: 1px solid var(--light-gold);
+  }
+  .mobile-menu-header h2 { font-size: var(--type-subheading); text-balance: balance; }
+  .menu-close { color: var(--light-gold); }
+  .mobile-menu-content { overflow: auto; overscroll-behavior: contain; padding: .75rem var(--gutter) 1.5rem; }
+  .mobile-menu .main-nav { display: grid; gap: 0; }
+  .mobile-menu .main-nav > * { border-block-end: 1px solid rgb(232 200 122 / .26); }
+  .mobile-menu .main-nav :is(a, summary) { white-space: normal; }
+  .mobile-menu .main-nav > a, .mobile-menu .sector-nav summary {
+    min-block-size: 3.75rem;
+    padding: .65rem .35rem;
+    font-size: var(--type-subheading);
+  }
+  .mobile-menu .sector-nav summary { justify-content: space-between; gap: .75rem; }
+  .mobile-menu .main-nav .icon { color: var(--light-gold); }
+  .mobile-menu .icon-label > .icon { order: 0; }
+  .mobile-menu .sector-nav-list {
+    position: static;
+    inline-size: auto;
+    max-inline-size: none;
+    max-block-size: none;
+    overflow: visible;
+    margin-inline-start: .65rem;
+    padding: 0 0 .35rem;
+    border: 0;
+    border-inline-start: 1px solid var(--light-gold);
+    background: transparent;
+    color: inherit;
+    box-shadow: none;
+  }
+  .mobile-menu .sector-nav-list a { padding: .65rem .8rem; }
+  .mobile-menu .sector-nav-list a:is(:hover, :focus-visible) { background: var(--navy); }
+  .mobile-menu .header-actions { flex-wrap: wrap; gap: .75rem 1rem; margin-block-start: 1.25rem; white-space: normal; }
+  .mobile-menu .language { padding-inline: .75rem; border: 1px solid var(--light-gold); }
 }
 @media (max-width: 48rem) {
   .contact-layout { grid-template-columns: minmax(0, 1fr); }
-  .contact-image { aspect-ratio: 16 / 9; }
+  .contact-image { inline-size: 100%; aspect-ratio: 16 / 9; }
 }
 @media (max-width: 42rem) {
-  .main-nav { justify-content: space-between; gap: .25rem; }
-  .main-nav :is(a, summary) { font-size: clamp(.875rem, 3.75vw, 1rem); }
-  .main-nav > a .icon-label > .icon, .sector-nav > summary .icon-label > .icon { display: none; }
-  .sector-nav summary { gap: .15em; }
+  .topbar .main-nav { justify-content: space-between; gap: .25rem; }
+  .topbar .main-nav :is(a, summary) { font-size: clamp(.875rem, 3.75vw, 1rem); }
+  .topbar :is(.main-nav > a, .sector-nav > summary) .icon-label > .icon { display: none; }
+  .topbar .sector-nav summary { gap: .15em; }
   .flight-title h1 { font-size: clamp(2.4rem, 9.6vw, 3rem); }
   .shot-sky { object-position: 55% center; }
   .shot-city { object-position: 52% center; }
@@ -788,9 +869,9 @@ html[lang="ar"] :is(.flight-title h1, .intro h2) { letter-spacing: 0; }
   :root { --header-gutter: .625rem; }
   .header-inner { column-gap: .5rem; }
   .brand-mark { width: 4.75rem; }
-  .header-actions { gap: .4rem; }
-  .language { min-width: 1.75rem; }
-  .nav-quote { gap: .4rem; padding-inline: .5rem; }
+  .topbar .header-actions { gap: .4rem; }
+  .topbar .language { min-width: 1.75rem; }
+  .topbar .nav-quote { gap: .4rem; padding-inline: .5rem; }
 }
 @media (max-height: 33rem) {
   .flight-stage { gap: .6rem; padding-block-end: .55rem; }

@@ -49,27 +49,39 @@
 </g>
 </svg></span>
       </a>
-      <nav class="main-nav" aria-label="Main navigation">
-        <a href="#top" aria-current="page"><span class="icon-label"><span class="ri-home-4-line icon" aria-hidden="true"></span><span class="icon-label-text">Home</span></span></a>
-        <a href="about/"><span class="icon-label"><span class="ri-information-line icon" aria-hidden="true"></span><span class="icon-label-text">About</span></span></a>
-        <details class="sector-nav">
-          <summary><span class="icon-label"><span class="ri-building-2-line icon" aria-hidden="true"></span><span class="icon-label-text">Sectors</span></span><span class="ri-arrow-down-s-line icon sector-nav-arrow" aria-hidden="true"></span></summary>
-          <ul class="sector-nav-list">
-            <li><a href="sectors/"><span class="icon-label"><span class="ri-building-2-line icon" aria-hidden="true"></span><span class="icon-label-text">All sectors</span></span></a></li>
-            <li><a href="sectors/investment/"><span class="icon-label"><span class="ri-line-chart-line icon" aria-hidden="true"></span><span class="icon-label-text">Investment &amp; Financial Services</span></span></a></li>
-            <li><a href="sectors/construction/"><span class="icon-label"><span class="ri-building-line icon" aria-hidden="true"></span><span class="icon-label-text">Construction &amp; Project Management</span></span></a></li>
-            <li><a href="sectors/engineering/"><span class="icon-label"><span class="ri-ruler-2-line icon" aria-hidden="true"></span><span class="icon-label-text">Engineering &amp; Design</span></span></a></li>
-            <li><a href="sectors/trade/"><span class="icon-label"><span class="ri-ship-2-line icon" aria-hidden="true"></span><span class="icon-label-text">International Trading</span></span></a></li>
-          </ul>
-        </details>
-        <a href="#contact"><span class="icon-label"><span class="ri-contacts-line icon" aria-hidden="true"></span><span class="icon-label-text">Contact</span></span></a>
-      </nav>
-      <div class="header-actions">
-        <a class="language" href="../" lang="ar" hreflang="ar" aria-label="عربي · التبديل إلى العربية">عربي</a>
-        <a class="nav-quote" href="contact/#request"><span>Request a quote</span><span class="ri-arrow-right-up-line icon direction-arrow" aria-hidden="true"></span></a>
+      <div class="header-navigation">
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="#top" aria-current="page"><span class="icon-label"><span class="ri-home-4-line icon" aria-hidden="true"></span><span class="icon-label-text">Home</span></span></a>
+          <a href="about/"><span class="icon-label"><span class="ri-information-line icon" aria-hidden="true"></span><span class="icon-label-text">About</span></span></a>
+          <details class="sector-nav">
+            <summary><span class="icon-label"><span class="ri-building-2-line icon" aria-hidden="true"></span><span class="icon-label-text">Sectors</span></span><span class="ri-arrow-down-s-line icon sector-nav-arrow" aria-hidden="true"></span></summary>
+            <ul class="sector-nav-list">
+              <li><a href="sectors/"><span class="icon-label"><span class="ri-building-2-line icon" aria-hidden="true"></span><span class="icon-label-text">All sectors</span></span></a></li>
+              <li><a href="sectors/investment/"><span class="icon-label"><span class="ri-line-chart-line icon" aria-hidden="true"></span><span class="icon-label-text">Investment &amp; Financial Services</span></span></a></li>
+              <li><a href="sectors/construction/"><span class="icon-label"><span class="ri-building-line icon" aria-hidden="true"></span><span class="icon-label-text">Construction &amp; Project Management</span></span></a></li>
+              <li><a href="sectors/engineering/"><span class="icon-label"><span class="ri-ruler-2-line icon" aria-hidden="true"></span><span class="icon-label-text">Engineering &amp; Design</span></span></a></li>
+              <li><a href="sectors/trade/"><span class="icon-label"><span class="ri-ship-2-line icon" aria-hidden="true"></span><span class="icon-label-text">International Trading</span></span></a></li>
+            </ul>
+          </details>
+          <a href="#contact"><span class="icon-label"><span class="ri-contacts-line icon" aria-hidden="true"></span><span class="icon-label-text">Contact</span></span></a>
+        </nav>
+        <div class="header-actions">
+          <a class="language" href="../" lang="ar" hreflang="ar" aria-label="عربي · التبديل إلى العربية">عربي</a>
+          <a class="nav-quote" href="contact/#request"><span>Request a quote</span><span class="ri-arrow-right-up-line icon direction-arrow" aria-hidden="true"></span></a>
+        </div>
       </div>
+      <button class="menu-toggle" type="button" aria-haspopup="dialog" aria-controls="mobile-menu" hidden><span class="ri-menu-line icon" aria-hidden="true"></span><span>Menu</span></button>
     </div>
   </header>
+  <dialog class="mobile-menu" id="mobile-menu" aria-labelledby="mobile-menu-title">
+    <div class="mobile-menu-header">
+      <h2 id="mobile-menu-title">Menu</h2>
+      <form method="dialog">
+        <button class="menu-close" type="submit" aria-label="Close menu" autofocus><span class="ri-close-line icon" aria-hidden="true"></span></button>
+      </form>
+    </div>
+    <div class="mobile-menu-content"></div>
+  </dialog>
   <section class="flight" aria-labelledby="flight-title">
     <div class="flight-stage">
       <div class="scenery" aria-hidden="true">

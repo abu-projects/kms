@@ -56,30 +56,42 @@ function header({ page, t, route, language, other, sector }) {
   const links = pages.map((to) => {
     if (to === 'sectors') {
       return `<details class="sector-nav${page === 'sectors' || sector ? ' is-current' : ''}">
-          <summary>${iconLabel(pageIcons.sectors, t.sectors)}${icon('arrow-down-s-line', 'sector-nav-arrow')}</summary>
-          <ul class="sector-nav-list">
-            <li><a href="${route('sectors')}"${page === 'sectors' ? ' aria-current="page"' : ''}>${iconLabel(pageIcons.sectors, t.allSectors)}</a></li>
-            ${sectors.map(({ id, [language]: sector }) => `<li><a href="${route(id)}"${id === page ? ' aria-current="page"' : ''}>${iconLabel(sectorIcons[id], sector.title)}</a></li>`).join('\n            ')}
-          </ul>
-        </details>`;
+            <summary>${iconLabel(pageIcons.sectors, t.sectors)}${icon('arrow-down-s-line', 'sector-nav-arrow')}</summary>
+            <ul class="sector-nav-list">
+              <li><a href="${route('sectors')}"${page === 'sectors' ? ' aria-current="page"' : ''}>${iconLabel(pageIcons.sectors, t.allSectors)}</a></li>
+              ${sectors.map(({ id, [language]: sector }) => `<li><a href="${route(id)}"${id === page ? ' aria-current="page"' : ''}>${iconLabel(sectorIcons[id], sector.title)}</a></li>`).join('\n              ')}
+            </ul>
+          </details>`;
     }
     const href = home && to === 'home' ? '#top' : home && to === 'contact' ? '#contact' : route(to);
     return `<a href="${href}"${to === page ? ' aria-current="page"' : ''}>${iconLabel(pageIcons[to], t[to])}</a>`;
-  }).join('\n        ');
+  }).join('\n          ');
   return `<header class="topbar${home ? '' : ' over-paper'}">
     <div class="header-inner">
       <a class="brand" href="${home ? '#top' : route('home')}" aria-label="KMS Investment Group">
         <span class="brand-mark" aria-hidden="true">${brandLogo}</span>
       </a>
-      <nav class="main-nav" aria-label="${escape(t.nav)}">
-        ${links}
-      </nav>
-      <div class="header-actions">
-        <a class="language" href="${route(page, '', other)}" lang="${other}" hreflang="${other}" aria-label="${escape(t.language + ' · ' + t.languageLabel)}">${escape(t.language)}</a>
-        <a class="nav-quote" href="${quoteHref}"><span>${escape(t.quote.title)}</span>${icon('arrow-right-up-line', 'direction-arrow')}</a>
+      <div class="header-navigation">
+        <nav class="main-nav" aria-label="${escape(t.nav)}">
+          ${links}
+        </nav>
+        <div class="header-actions">
+          <a class="language" href="${route(page, '', other)}" lang="${other}" hreflang="${other}" aria-label="${escape(t.language + ' · ' + t.languageLabel)}">${escape(t.language)}</a>
+          <a class="nav-quote" href="${quoteHref}"><span>${escape(t.quote.title)}</span>${icon('arrow-right-up-line', 'direction-arrow')}</a>
+        </div>
       </div>
+      <button class="menu-toggle" type="button" aria-haspopup="dialog" aria-controls="mobile-menu" hidden>${icon('menu-line')}<span>${escape(t.menu)}</span></button>
     </div>
-  </header>`;
+  </header>
+  <dialog class="mobile-menu" id="mobile-menu" aria-labelledby="mobile-menu-title">
+    <div class="mobile-menu-header">
+      <h2 id="mobile-menu-title">${escape(t.menu)}</h2>
+      <form method="dialog">
+        <button class="menu-close" type="submit" aria-label="${escape(t.closeMenu)}" autofocus>${icon('close-line')}</button>
+      </form>
+    </div>
+    <div class="mobile-menu-content"></div>
+  </dialog>`;
 }
 
 function footer({ t, page, route }) {
