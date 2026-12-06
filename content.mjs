@@ -1,0 +1,196 @@
+export const company = {
+  name: 'KMS Investment Group',
+  email: 'info@kmsgroup.ae',
+  phones: [
+    { number: '+971507432870', display: '+971 50 743 2870', country: { ar: 'الإمارات', en: 'UAE' } },
+    { number: '+201094077950', display: '+20 109 407 7950', country: { ar: 'مصر', en: 'Egypt' } },
+  ],
+  whatsapp: 'https://wa.me/971507432870',
+  map: 'https://www.google.com/maps/search/?api=1&query=Ajman%20Free%20Zone',
+  address: {
+    ar: 'مكتب C1-1F-SF11862، مبنى C1، المنطقة الحرة بعجمان، الإمارات العربية المتحدة.',
+    en: 'Office C1-1F-SF11862, Building C1, Ajman Free Zone, United Arab Emirates.',
+  },
+};
+
+export const sectors = [
+  {
+    id: 'investment', image: 'brokerage.webp',
+    ar: {
+      title: 'الاستثمار والخدمات المالية',
+      intro: 'نساعد الشركات على فهم الفرص الاستثمارية وتقييمها، ونربط الأطراف التجارية حين يكون التعاون هو المسار المناسب.',
+      services: [
+        ['الاستشارات المالية والاستثمارية', 'ندرس السوق والبدائل المتاحة في ضوء أهداف الشركة ومواردها، ونوضّح الافتراضات والمخاطر التي تؤثر في القرار.', 'نقارن السيناريوهات وفق حجم التمويل المطلوب، وتوقيت التدفقات النقدية، والتغيّرات المحتملة في الطلب أو التكلفة. ونحدّد المعلومات التي تحتاج إلى تحقق قبل الالتزام.'],
+        ['الوساطة التجارية', 'نساعد الموردين والمشترين على تحديد فرص التعاون، وتقريب الشروط التجارية، وإدارة التواصل أثناء التفاوض.', 'تشمل المناقشات عادةً مواصفات المنتج أو الخدمة، والكميات، وآلية التسعير، وشروط الدفع والتسليم. نوثّق ما اتُّفق عليه وما يحتاج إلى مراجعة إضافية بين الطرفين.'],
+      ],
+      preparation: ['حدّد الفرصة أو الشراكة التي تدرسها والقرار الذي تريد الوصول إليه.', 'شارك السوق المستهدف والنطاق المالي التقريبي والشروط التي تؤثر في قرارك.'],
+    },
+    en: {
+      title: 'Investment & Financial Services',
+      intro: 'We help businesses understand and assess investment opportunities, and bring trading partners together where their interests align.',
+      services: [
+        ['Financial and investment consulting', 'We examine the market and available options against your objectives and resources, clarifying the assumptions and risks that shape the decision.', 'We compare scenarios based on financing needs, the timing of cash flows, and changes in demand or cost. We identify which assumptions need checking before you commit.'],
+        ['Commercial brokerage', 'We help buyers and suppliers identify opportunities to work together, agree on commercial terms, and communicate through the negotiation.', 'Discussions typically cover specifications, quantities, pricing, payment and delivery terms. We document what both parties agree on and what they still need to review.'],
+      ],
+      preparation: ['Describe the opportunity or partnership you are considering and the decision you need to make.', 'Share the target market, indicative budget and conditions that will affect your decision.'],
+    },
+  },
+  {
+    id: 'construction', image: 'facade.webp',
+    ar: {
+      title: 'المقاولات وإدارة المشاريع',
+      intro: 'نربط خطة المشروع بما يجري في الموقع، من تنسيق الفرق وتوريد الخامات إلى التنفيذ والتسليم.',
+      services: [
+        ['إدارة المشاريع', 'ننظّم مراحل العمل والمسؤوليات ومواعيد التسليم، ونتابع أثر التغييرات على الوقت والميزانية.', 'نحدّد الأعمال التي تعتمد على مراحل سابقة، وننسّق مع فرق الموقع والموردين بشأن مواعيد التوريد ونقاط المراجعة التي تؤثر في البرنامج.'],
+        ['الطلاء والدهانات للمباني', 'نختار نظام الطلاء وفق طبيعة السطح والاستخدام، ونتابع تجهيز الأسطح والطبقات النهائية لتحقيق التشطيب المتفق عليه.', 'تبدأ المراجعة بحالة السطح ومدى تعرضه للرطوبة أو العوامل الجوية. وننسّق اعتماد عيّنة اللون والملمس قبل تعميم التشطيب.'],
+        ['البناء والتسليم بنظام تسليم المفتاح', 'ندير أعمال البناء والتشطيبات ضمن نطاق متفق عليه، ونراجع جاهزية الموقع قبل التسليم.', 'نربط جدول التوريد بتسلسل العمل في الموقع، ونراجع الأعمال المكتملة مع العميل، ونحدّد البنود المتبقية ومسؤولية إغلاقها قبل التسليم.'],
+      ],
+      preparation: ['شارك موقع المشروع والرسومات أو صور الوضع الحالي إن توفّرت.', 'وضّح نطاق الأعمال المطلوب والموعد المستهدف وأي قيود على العمل في الموقع.'],
+    },
+    en: {
+      title: 'Construction & Project Management',
+      intro: 'We connect the project plan to what happens on site, from team coordination and materials procurement through construction and handover.',
+      services: [
+        ['Project management', 'We coordinate milestones, responsibilities and deadlines, and track how changes affect the budget and schedule.', 'We identify dependencies between work stages and coordinate delivery dates and review milestones with site teams and suppliers.'],
+        ['Building painting and coatings', 'We select a coating system for the surface and its intended use, then oversee preparation and application to achieve the agreed finish.', 'We review the condition of the surface and its exposure to moisture or weather, then coordinate approval of a colour and texture sample before the finish is applied across the site.'],
+        ['Turnkey construction and handover', 'We manage construction and finishing against an agreed scope and review site readiness before handover.', 'We align procurement with the site schedule, review completed work with the client, and record outstanding items and who is responsible for closing them before handover.'],
+      ],
+      preparation: ['Share the project location and any available drawings or photos of the current site.', 'Outline the work required, the target date and any restrictions on site access or working hours.'],
+    },
+  },
+  {
+    id: 'engineering', image: 'lobby.webp',
+    ar: {
+      title: 'الهندسة والتصميم',
+      intro: 'نطوّر حلولًا عمرانية وداخلية تنطلق من استخدام المكان، وتراعي حركة الناس والخامات وإمكانية التنفيذ.',
+      services: [
+        ['الاستشارات الهندسية في التخطيط العمراني', 'ندرس استخدامات الأراضي وعلاقاتها ومسارات الحركة، ونضع أطرًا تخطيطية تناسب احتياجات المنطقة والمشروع.', 'نقارن خيارات توزيع الاستخدامات والوصول إلى الموقع وعلاقته بالمحيط، ونوضّح كيف يؤثر كل خيار في حركة المشاة والمركبات والخدمات.'],
+        ['الاستشارات الهندسية للتصميم الداخلي', 'نراجع توزيع المساحات والإضاءة والخامات، ونطوّر حلولًا يمكن تحويلها إلى مواصفات واضحة لفريق التنفيذ.', 'نراجع أثر البدائل على الحركة داخل الفراغ ومتطلبات الإضاءة والصيانة، وننسّق الخيارات مع القيود القائمة في الموقع ونطاق المشروع.'],
+        ['أعمال الديكور والتصميم الداخلي', 'ننسّق التشطيبات والألوان والعناصر الداخلية بما يخدم استخدام المكان ويعكس هوية العميل.', 'نعرض عيّنات الخامات والألوان معًا لمراجعة تناسقها، ونقارن الخيارات بحسب الاستخدام اليومي وسهولة العناية وتوفّر المواد.'],
+      ],
+      preparation: ['شارك المخططات أو الأبعاد المتاحة، ووضّح استخدام المكان والمستخدمين المتوقعين.', 'حدّد الميزانية التقريبية وأرسل أي مراجع بصرية أو متطلبات للخامات والإضاءة.'],
+    },
+    en: {
+      title: 'Engineering & Design',
+      intro: 'Our planning and interior design work starts with how people will use the space, taking circulation, materials and buildability into account.',
+      services: [
+        ['Urban planning consultancy', 'We study land uses and circulation, then develop planning frameworks suited to the district and the project.', 'We compare land-use layouts, site access and connections to the surrounding area, explaining the implications for pedestrians, vehicles and services.'],
+        ['Interior engineering consultancy', 'We review layouts, lighting and materials and translate design choices into clear specifications for the delivery team.', 'We assess how each option affects circulation, lighting and maintenance and check it against existing site constraints and the project scope.'],
+        ['Interior design and decoration', 'We coordinate finishes, colour and interior elements to suit the space and reflect the client’s identity.', 'We review colour and material samples together and compare options by everyday use, upkeep and availability.'],
+      ],
+      preparation: ['Share available plans or measurements, the intended use of the space and who will use it.', 'Include an indicative budget and any visual references, material preferences or lighting requirements.'],
+    },
+  },
+  {
+    id: 'trade', image: 'harbor.webp',
+    ar: {
+      title: 'التجارة الدولية',
+      intro: 'نعمل في توريد مواد البناء والملابس الجاهزة عبر الأسواق، من تحديد المواصفات إلى تنسيق الشحن والتسليم.',
+      services: [
+        ['استيراد وتصدير مواد البناء', 'نربط احتياجات المشاريع بالموردين، ونراجع المواصفات والكميات ومواعيد التوريد قبل التنسيق للشحن.', 'نقارن عروض الموردين وفق وحدات القياس والتعبئة ومدد التوريد، ونراجع بيانات المنتج ومستندات الشحنة المطلوبة بحسب وجهتها.'],
+        ['استيراد وتصدير الملابس الجاهزة', 'ننسّق مع الموردين بناءً على التشكيلة والمقاسات والكميات المطلوبة، مع مراعاة فترات الإنتاج والتسليم.', 'نراجع مواصفات الخامة وتوزيع المقاسات والألوان ومتطلبات التغليف، وننسّق اعتماد العيّنات عند الحاجة قبل تثبيت الطلب.'],
+      ],
+      preparation: ['أرسل قائمة الأصناف والمواصفات والكميات، وأرفق عيّنة أو مرجعًا للمنتج إن توفّر.', 'اذكر وجهة الشحن والموعد المطلوب وأي شروط للتعبئة أو الاستلام.'],
+    },
+    en: {
+      title: 'International Trading',
+      intro: 'We source and trade building materials and ready-made garments across markets, from defining specifications to coordinating shipping and delivery.',
+      services: [
+        ['Building materials import and export', 'We match project needs with suppliers and review specifications, quantities and lead times before arranging shipment.', 'We compare supplier offers by units of measure, packaging and lead time, and review product information and the shipping documents needed for the destination.'],
+        ['Ready-made garments import and export', 'We coordinate with suppliers on product ranges, sizing and quantities, taking production and delivery timelines into account.', 'We review fabric specifications, size and colour breakdowns and packaging, and coordinate sample approval where needed before the order is confirmed.'],
+      ],
+      preparation: ['Send the item list, specifications and quantities, with a sample or product reference if available.', 'Include the shipping destination, delivery date and any packaging or receiving requirements.'],
+    },
+  },
+];
+
+export const locale = {
+  ar: {
+    siteName: 'كي إم أس انفستمنت جروب',
+    location: 'عجمان، الإمارات العربية المتحدة',
+    nav: 'التنقل الرئيسي', home: 'الرئيسية', about: 'عن المجموعة', sectors: 'القطاعات', contact: 'تواصل معنا',
+    language: 'EN', languageLabel: 'Switch to English',
+    finishFlight: 'تصفّح الموقع', skip: 'تخطّ المقدمة', skipContent: 'انتقل إلى المحتوى',
+    flightTitle: ['رؤيةٌ نبنيها', 'لتدوم.'], descend: 'اضغط لتبدأ الرحلة', continueFlight: 'تابع الرحلة',
+    homeTitle: ['أربعة قطاعات.', 'رؤية واحدة.'],
+    homeIntro: 'من عجمان، تساعد مجموعة KMS الشركات على دراسة الفرص الاستثمارية، وتربطها بالشركاء التجاريين، وتساندها في تحويل الخطط إلى مشاريع قابلة للتنفيذ.',
+    explore: 'استكشف قطاعاتنا', moreAbout: 'تعرّف على المجموعة',
+    homeSectorsTitle: 'قطاعاتنا وخدماتنا',
+    sectorDetails: 'عرض التفاصيل',
+    sectorPreparation: 'معلومات تساعدنا على فهم طلبك',
+    processTitle: 'من دراسة الفرصة إلى التنفيذ',
+    process: [
+      ['نفهم احتياجك', 'نبدأ بهدفك والسوق الذي تعمل فيه ونحدّد المعلومات اللازمة لتقييم الفرصة.'],
+      ['ننسّق مع الأطراف', 'عندما يتطلب العمل توريدًا أو شريكًا تجاريًا، نحدّد ما يحتاج كل طرف إلى الاتفاق عليه.'],
+      ['نتابع التسليم', 'نحوّل نطاق العمل إلى مراحل ومسؤوليات واضحة داخل القطاع المعني.'],
+    ],
+    aboutIntro: 'مجموعة أعمال مقرّها المنطقة الحرة بعجمان. تجمع خبرات الاستثمار والوساطة والتطوير والتنفيذ والتجارة ضمن أربعة قطاعات مترابطة.',
+    missionTitle: 'رسالتنا', mission: 'نساعد الشركات على فهم الخيارات المطروحة أمامها، ثم نربط القرار بمتطلبات التصميم أو التنفيذ أو التوريد بحسب المشروع.',
+    visionTitle: 'رؤيتنا', vision: 'أن نكون شريكًا تثق به الشركات في الإمارات عند دراسة فرصة أو إطلاق مشروع أو تطوير سلسلة توريد.',
+    operatingTitle: 'امتداد العمل من عجمان', operating: 'نعمل من مقرّنا في المنطقة الحرة بعجمان وننسّق مع العملاء والموردين وفق موقع المشروع والسوق المعني.',
+    sectorsIntro: 'عشر خدمات موزّعة على أربعة قطاعات. اختر اسم الخدمة لفتح طلب عرض سعر لها.',
+    services: 'الخدمات', ask: 'ناقش مشروعك معنا',
+    contactIntro: 'يسعدنا الاستماع إليك والإجابة على استفساراتك حول مشاريعنا وخدماتنا الاستثمارية والتجارية.',
+    channels: 'معلومات التواصل', call: 'الهاتف', email: 'البريد الإلكتروني', address: 'الموقع', directContact: 'تواصل عبر واتساب',
+    contactForm: {
+      title: 'أرسل لنا رسالة', name: 'الاسم الكامل', message: 'رسالتك',
+      send: 'افتح الرسالة في واتساب', textError: 'أدخل اسمًا من حرفين على الأقل ورسالة من 10 أحرف على الأقل.',
+    },
+    quote: {
+      title: 'اطلب عرض سعر',
+      intro: 'اختر الخدمة واكتب نبذة عن المطلوب. نجهّز لك رسالة بالمعلومات لإرسالها لفريق KMS على واتساب.',
+      name: 'الاسم الكامل', phone: 'رقم الهاتف', sector: 'القطاع', service: 'الخدمة المطلوبة',
+      chooseSector: 'اختر القطاع', chooseService: 'اختر الخدمة',
+      details: 'تفاصيل المشروع', hint: 'اذكر موقع المشروع والمطلوب وأي موعد مهم.',
+      prepare: 'جهّز الطلب', review: 'راجع طلبك قبل الإرسال',
+      send: 'افتح واتساب وأرسل الطلب', phoneError: 'أدخل رقم هاتف صالحًا مع مفتاح الدولة.',
+      textError: 'اكتب الاسم والتفاصيل بدون الاكتفاء بمسافات.',
+      offline: 'تواصل مع فريق KMS على واتساب',
+    },
+    replay: 'شاهد المقدمة مجددًا', imageAlt: 'تصوّر معماري لواجهة مبنى حجرية',
+  },
+  en: {
+    siteName: 'KMS Investment Group',
+    location: 'Ajman, United Arab Emirates',
+    nav: 'Main navigation', home: 'Home', about: 'About', sectors: 'Sectors', contact: 'Contact',
+    language: 'عربي', languageLabel: 'التبديل إلى العربية',
+    finishFlight: 'Explore the website', skip: 'Skip the introduction', skipContent: 'Skip to content',
+    flightTitle: ['A vision', 'built to last.'], descend: 'Click to start the journey', continueFlight: 'Continue the journey',
+    homeTitle: ['Four sectors.', 'One vision.'],
+    homeIntro: 'From Ajman, KMS helps businesses assess investment opportunities, connect with commercial partners and turn plans into projects they can deliver.',
+    explore: 'Explore our sectors', moreAbout: 'Get to know KMS',
+    homeSectorsTitle: 'Our sectors and services',
+    sectorDetails: 'View details',
+    sectorPreparation: 'What to share with us',
+    processTitle: 'From opportunity to delivery',
+    process: [
+      ['Understand your needs', 'We start with your objective and market, and identify what we need to assess the opportunity.'],
+      ['Coordinate with partners', 'For sourcing and commercial partnerships, we clarify what the people involved need to agree.'],
+      ['Follow through to delivery', 'We turn the agreed scope into milestones and responsibilities within the relevant sector.'],
+    ],
+    aboutIntro: 'An Ajman Free Zone business group bringing investment, brokerage, design, delivery and trade together across four related sectors.',
+    missionTitle: 'Our mission', mission: 'Help businesses understand their options, then connect those decisions to the design, delivery or procurement needs of the project.',
+    visionTitle: 'Our vision', vision: 'Be a trusted partner for companies in the UAE as they assess opportunities, launch projects and develop their supply chains.',
+    operatingTitle: 'Based in Ajman', operating: 'We work from Ajman Free Zone and coordinate with clients and suppliers according to the location and market of each project.',
+    sectorsIntro: 'Ten services across four sectors. Select a service name to request a quote for it.',
+    services: 'Services', ask: 'Discuss your project',
+    contactIntro: 'We’d be happy to answer your questions about our projects and our investment and commercial services.',
+    channels: 'Contact information', call: 'Phone', email: 'Email', address: 'Location', directContact: 'Chat on WhatsApp',
+    contactForm: {
+      title: 'Send us a message', name: 'Full name', message: 'Your message',
+      send: 'Open message in WhatsApp', textError: 'Enter at least 2 characters for your name and 10 for your message.',
+    },
+    quote: {
+      title: 'Request a quote',
+      intro: 'Choose a service and tell us what you need. We’ll prepare a message you can send to the KMS team on WhatsApp.',
+      name: 'Full name', phone: 'Phone number', sector: 'Sector', service: 'Service',
+      chooseSector: 'Choose a sector', chooseService: 'Choose a service',
+      details: 'Project details', hint: 'Include the location, what you need, and any important dates.',
+      prepare: 'Prepare request', review: 'Review your request before sending',
+      send: 'Open WhatsApp and send', phoneError: 'Enter a valid phone number including its country code.',
+      textError: 'Enter a name and project details using more than spaces.',
+      offline: 'Contact the KMS team on WhatsApp',
+    },
+    replay: 'Replay the introduction', imageAlt: 'Concept rendering of a limestone building façade',
+  },
+};
