@@ -299,6 +299,7 @@ html[lang="ar"] :is(.flight-title h1, .intro h2) { letter-spacing: 0; }
 .flight-title h1 em { color: var(--light-gold); }
 .flight-explore { margin-block-start: clamp(.65rem, 2.5svh, 1.55rem); }
 .scene-caption {
+  opacity: var(--flight-caption-opacity, 1);
   --caption-direction: 90deg;
   grid-area: 1 / 1;
   z-index: 1;
@@ -313,6 +314,7 @@ html[lang="ar"] :is(.flight-title h1, .intro h2) { letter-spacing: 0; }
   text-shadow: 0 1px 3px rgb(0 15 34 / .9), 0 2px 14px rgb(0 15 34 / .7);
 }
 [dir="rtl"] .scene-caption { --caption-direction: 270deg; }
+.scene-caption:focus-within { opacity: 1; }
 .scene-caption .eyebrow { color: var(--light-gold); }
 .scene-caption h2 {
   max-inline-size: 27ch;
@@ -389,7 +391,7 @@ html[lang="ar"] :is(.flight-title h1, .intro h2) { letter-spacing: 0; }
   54% { opacity: 0; transform: translateY(.48rem); }
   55%, 76% { opacity: 0; transform: translateY(0); }
 }
-.motion .flight { height: 365svh; }
+.motion .flight { height: 420svh; }
 .motion .flight-stage { position: sticky; top: 0; min-block-size: 0; }
 .motion .flight-controls { display: grid; }
 
