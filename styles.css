@@ -765,18 +765,19 @@ html[lang="ar"] :is(.flight-title h1, .intro h2) { letter-spacing: 0; }
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: .45rem;
     min-block-size: 2.75rem;
     min-inline-size: 2.75rem;
-    padding-inline: .65rem;
-    border: 1px solid currentColor;
+    padding: 0;
     background: transparent;
     color: inherit;
-    font-weight: 700;
     cursor: pointer;
   }
-  .menu-toggle { justify-self: end; }
-  .menu-toggle .icon, .menu-close .icon { font-size: 1.5rem; }
+  .menu-toggle { justify-self: end; border: 0; }
+  .menu-toggle-icon { display: grid; justify-items: end; gap: .25rem; }
+  .menu-toggle-icon > span { inline-size: 1.5rem; block-size: 2px; border-radius: 2px; background: currentColor; }
+  .menu-toggle-icon > span:last-child { inline-size: .875rem; }
+  .menu-close { border: 1px solid currentColor; }
+  .menu-close .icon { font-size: 1.5rem; }
   .mobile-menu[open] {
     position: fixed;
     inset: 0;

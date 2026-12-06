@@ -80,7 +80,9 @@ function header({ page, t, route, language, other, sector }) {
           <a class="nav-quote" href="${quoteHref}"><span>${escape(t.quote.title)}</span>${icon('arrow-right-up-line', 'direction-arrow')}</a>
         </div>
       </div>
-      <button class="menu-toggle" type="button" aria-haspopup="dialog" aria-controls="mobile-menu" hidden>${icon('menu-line')}<span>${escape(t.menu)}</span></button>
+      <button class="menu-toggle" type="button" aria-label="${escape(t.menu)}" aria-haspopup="dialog" aria-controls="mobile-menu" hidden>
+        <span class="menu-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
     </div>
   </header>
   <dialog class="mobile-menu" id="mobile-menu" aria-labelledby="mobile-menu-title">
